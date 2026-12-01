@@ -97,6 +97,20 @@ h1, h2, h3, h4 {
 .section-title { font-size: clamp(22px, 2.8vw, 30px); margin-bottom: 12px; }
 .section-desc { color: var(--text-soft); font-size: 15.5px; }
 
+/* 我的网站：三大部分编号标题 */
+.work-head { display: flex; align-items: flex-start; gap: 24px; margin-bottom: 38px; }
+.work-no {
+  font-size: clamp(40px, 6vw, 68px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--brand);
+  opacity: 0.2;
+  flex: none;
+}
+.work-head .tag { display: inline-block; margin-bottom: 12px; }
+.work-head .section-title { margin-bottom: 8px; }
+
 .rule { height: 1px; background: var(--border); border: 0; margin: 0; }
 
 /* ---------------- 按钮 ---------------- */
@@ -263,6 +277,7 @@ h1, h2, h3, h4 {
 }
 .page-banner h1 { font-size: clamp(28px, 4.4vw, 42px); letter-spacing: 0.04em; margin-bottom: 14px; }
 .banner-sub { font-size: 16px; opacity: 0.88; max-width: 660px; }
+.banner-intro { margin-top: 14px; font-size: 14.5px; opacity: 0.78; max-width: 720px; }
 .page-banner .icon { color: #fff; opacity: 0.85; }
 
 /* ---------------- 网址条 ---------------- */
@@ -530,6 +545,8 @@ body.editing [contenteditable="true"]:focus { outline: 1px solid var(--accent); 
   .hero-grid { grid-template-columns: 1fr; gap: 40px; }
   .portrait-frame { max-width: 220px; }
   .split { grid-template-columns: 1fr; gap: 36px; }
+  .work-head { gap: 16px; }
+  .work-no { font-size: 44px; }
   .skill-grid, .feature-grid, .shot-grid, .link-grid, .team-grid { grid-template-columns: repeat(2, 1fr); }
   .frame-wrap { height: 460px; }
 }

@@ -206,7 +206,56 @@
           <h4 data-key="${path}.title"></h4>
           <p data-key="${path}.desc"></p>
         </div>
-      </div>`
+      </div>`,
+
+    workSection: (it, path) => `
+      <section class="section ${it.preview ? "section-soft" : ""}" id="work-${it.no}">
+        <div class="container">
+          <div class="work-head reveal">
+            <span class="work-no" data-key="${path}.no"></span>
+            <div>
+              <span class="tag tag-accent" data-key="${path}.badge"></span>
+              <h2 class="section-title" data-key="${path}.name"></h2>
+              <p class="section-desc" data-key="${path}.slogan"></p>
+            </div>
+          </div>
+
+          <div class="split">
+            <div class="reveal">
+              <div class="prose" data-key="${path}.intro"></div>
+              <div class="hero-actions">
+                <a class="btn ${it.primary ? "btn-primary" : "btn-ghost"}" data-key-href="${path}.url" href="#" target="_blank" rel="noopener">${it.no === "03" ? "下载报告" : "查看作品"}${icon("arrow-right")}</a>
+                ${(it.extraLinks || []).map((l, j) => `
+                  <a class="btn btn-ghost" data-key-href="${path}.extraLinks.${j}.url" href="#" target="_blank" rel="noopener"><span data-key="${path}.extraLinks.${j}.title"></span></a>`).join("")}
+              </div>
+              <p class="muted" style="margin-top:18px"><code data-key="${path}.urlText"></code></p>
+            </div>
+            <div class="card reveal" style="padding:28px">
+              <h3 style="margin-bottom:18px">核心看点</h3>
+              <ul class="dot-list" data-list="${path}.highlights" data-item="chipList"></ul>
+            </div>
+          </div>
+
+          ${it.preview ? `
+          <div class="preview-box reveal" id="previewBox" style="margin-top:36px">
+            <div class="browser-bar">
+              <div class="browser-dots"><i></i><i></i><i></i></div>
+              <div class="browser-url" data-key="${path}.urlText"></div>
+            </div>
+            <div class="frame-wrap">
+              <iframe id="siteFrame" title="四六级网站实时预览" loading="lazy"
+                      sandbox="allow-scripts allow-same-origin allow-popups allow-forms" referrerpolicy="no-referrer"
+                      data-key-src="${path}.url"></iframe>
+              <div class="frame-mask"><div class="spinner"></div><p>正在加载网站预览…</p></div>
+            </div>
+            <div class="preview-fallback">
+              <h4>该网站暂时无法在此页面内嵌入显示</h4>
+              <p class="muted">点击下方按钮可以在新窗口打开。</p>
+              <a class="btn btn-primary" data-key-href="${path}.url" href="#" target="_blank" rel="noopener" style="margin-top:16px">在新窗口打开</a>
+            </div>
+          </div>` : ""}
+        </div>
+      </section>`
   };
 
   /* ------------------------- 渲染核心 ------------------------- */
@@ -265,6 +314,7 @@
 
   function renderLists() {
     document.querySelectorAll("[data-list]").forEach((box) => {
+      if (box.hasAttribute("data-rendered")) return;
       const path = box.getAttribute("data-list");
       const tplName = box.getAttribute("data-item");
       const items = get(path) || [];
@@ -273,6 +323,7 @@
       const limit = parseInt(box.getAttribute("data-limit"), 10);
       const shown = limit > 0 ? items.slice(0, limit) : items;
       box.innerHTML = shown.map((it, i) => tpl(it, `${path}.${i}`)).join("");
+      box.setAttribute("data-rendered", "1");
       if (box.hasAttribute("data-hide-empty") && !items.length) box.classList.add("is-empty");
     });
   }
@@ -461,6 +512,7 @@
     }
     loadOverrides();
     renderLists();
+    renderLists(); // 再渲染模板内嵌套的 data-list（如三部分的核心看点）
     bindAll();
     document.querySelectorAll("[data-bar]").forEach((bar) => {
       bar.style.width = `${Number(get(bar.getAttribute("data-bar"))) || 0}%`;

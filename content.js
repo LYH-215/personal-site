@@ -148,21 +148,95 @@ const SITE = {
   ],
 
   /* =========================================================
-   *  重点：我做的那个网站（website.html 页面的全部内容）
+   *  「我的网站」页面：三大部分（website.html 使用）
+   * ========================================================= */
+  myWorks: {
+    badge: "三项实践 · 一个主线",
+    title: "我的网站作品",
+    slogan: "把一个想法做成能用的东西，再用报告把它讲清楚。",
+    intro: "这里收录我独立完成的三个作品：一个上线的四六级学习网站，以及两份基于真实场景的分析报告。",
+    list: [
+      {
+        no: "01",
+        badge: "已上线 · Web 应用",
+        name: "四六级单词记忆网站",
+        slogan: "艾宾浩斯遗忘曲线 × 翻转卡片 × 多维测验",
+        intro: [
+          "这是我独立设计、开发并部署上线的第一个 Web 作品，围绕四六级词汇记忆场景，把背单词拆成每天都能完成的小任务。",
+          "从页面结构、交互实现到 PythonAnywhere 云端部署都由我完成；学习进度可云端同步，换一台设备也能接着背。"
+        ],
+        url: "https://lyh18328594590.pythonanywhere.com/",
+        urlText: "lyh18328594590.pythonanywhere.com",
+        highlights: [
+          "科学复习：按遗忘曲线安排复习节奏",
+          "翻转卡片：先回忆再揭晓答案",
+          "多维测验：选择、拼写与听写结合",
+          "云端同步：学习进度不丢失"
+        ],
+        preview: true,
+        primary: true
+      },
+      {
+        no: "02",
+        badge: "客户复盘 · 内部资料",
+        name: "置换购房客户测评报告",
+        slogan: "一位置换客户的 50 天：看得上的买不起，买得起的等不及",
+        intro: [
+          "基于 421 条微信群聊记录，对刘女士 2026 年 8—9 月的看房、卖房与决策过程做全流程复盘。",
+          "报告梳理了客户画像、真实需求排序、12 个楼盘取舍、预算与价格坐标、成交卡点与行动建议。核心判断是：卖方心理底价与买方出价相差 35 万，导致「不卖不敢买、不降价卖不掉」。"
+        ],
+        url: "https://lyh-215.github.io/client-review-report/",
+        urlText: "lyh-215.github.io/client-review-report",
+        highlights: [
+          "421 条聊天记录结构化编码",
+          "12 个楼盘逐项对比与取舍",
+          "成交概率与风险提示",
+          "可执行的房东 / 客户行动建议"
+        ],
+        preview: false,
+        primary: false
+      },
+      {
+        no: "03",
+        badge: "体验诊断 · 课堂实践",
+        name: "天麻火腿鸡体验诊断报告",
+        slogan: "用 NN/g 旅程地图，把一次双人就餐拆成可改进的体验链路",
+        intro: [
+          "基于四张就餐照片，采用 Nielsen Norman Group《Journey Mapping 101》五要素框架，梳理等位、入座点单、上菜品尝、餐后离店四个阶段的动作、心态与情绪。",
+          "诊断结论是先抑后扬：候餐等位为谷底，砂锅上桌为峰值；最大痛点在前厅等位信息不透明，最大资产在餐桌呈现与可出片的餐后场景。报告中涉及的人脸已做马赛克处理。"
+        ],
+        url: "reports/tianma-ux-diagnosis.docx",
+        urlText: "下载 Word 诊断报告",
+        highlights: [
+          "NN/g 旅程地图五要素框架",
+          "情绪曲线：等位 -3 → 上菜 +4 → 餐后 +3",
+          "服务蓝图视角拆解等位根因",
+          "P0 行动建议与验证指标"
+        ],
+        extraLinks: [
+          { title: "查看配套汇报 PPT", url: "reports/tianma-ux-diagnosis.pptx" }
+        ],
+        preview: false,
+        primary: false
+      }
+    ],
+    cta: "三个作品分别对应「做出来」「看明白」「讲清楚」。如果你对其中任何一个感兴趣，欢迎联系我交流。"
+  },
+
+  /* =========================================================
+   *  重点：第一部分（四六级网站）的原有详细内容
    * ========================================================= */
   myWebsite: {
-    badge: "个人作品 · 已上线",
-    name: "我的个人网站",
-    slogan: "一个由我独立设计、开发与部署的 Web 作品",
+    badge: "作品一 · 已上线",
+    name: "四六级单词记忆网站",
+    slogan: "艾宾浩斯遗忘曲线 × 翻转卡片 × 多维测验，让背词更科学",
     url: "https://lyh18328594590.pythonanywhere.com/",   // ← 你的网址
     urlText: "lyh18328594590.pythonanywhere.com",
     showPreview: true,        // 是否在页面中嵌入实时预览（false 则只显示卡片）
-    /* 主网址之外的其他作品（显示在横幅主网址下方，可增删） */
-    moreUrls: [
-      { name: "客户测评报告", desc: "一份客户测评分析报告，呈现测评思路、数据呈现与核心结论。", url: "https://lyh-215.github.io/client-review-report/" }
-    ],
+    /* 主网址之外的其他入口（已拆分到「我的网站作品」三部分，这里留空） */
+    moreUrls: [],
     summary: [
-      "这是我的第一个真正意义的互联网作品：从页面结构设计、界面实现，到后端逻辑与公网部署，全部由我一个人完成。",
+      "这是我的第一个真正意义的互联网作品，围绕四六级词汇记忆场景：从页面结构设计、界面实现，到后端逻辑与公网部署，全部由我一个人完成。",
       "它既有 Python 后端能力的练手，也承载了我对产品体验的理解——我希望它不只是一个“能跑的程序”，而是一个“愿意被人反复使用”的产品。"
     ],
     /* 功能亮点（icon 可选：rocket / layers / shield / bolt / chart / code / users / star / cloud / puzzle） */
@@ -192,8 +266,7 @@ const SITE = {
     ],
     /* 相关链接 */
     links: [
-      { title: "在线访问", desc: "点击进入我的网站", url: "https://lyh18328594590.pythonanywhere.com/", primary: true },
-      { title: "客户评测报告", desc: "查看完整的客户评测分析报告", url: "https://lyh-215.github.io/client-review-report/" },
+      { title: "在线访问", desc: "点击进入四六级单词记忆网站", url: "https://lyh18328594590.pythonanywhere.com/", primary: true },
       { title: "GitHub 仓库", desc: "查看源码与提交记录", url: "" },
       { title: "更新日志", desc: "记录每次迭代内容", url: "" }
     ]
