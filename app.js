@@ -224,7 +224,7 @@
             <div class="reveal">
               <div class="prose" data-key="${path}.intro"></div>
               <div class="hero-actions">
-                <a class="btn ${it.primary ? "btn-primary" : "btn-ghost"}" data-key-href="${path}.url" href="#" target="_blank" rel="noopener">${it.no === "03" ? "下载报告" : "查看作品"}${icon("arrow-right")}</a>
+                <a class="btn ${it.primary ? "btn-primary" : "btn-ghost"}" data-key-href="${path}.url" href="#" target="_blank" rel="noopener">${it.no === "03" ? "在线查看" : "查看作品"}${icon("arrow-right")}</a>
                 ${(it.extraLinks || []).map((l, j) => `
                   <a class="btn btn-ghost" data-key-href="${path}.extraLinks.${j}.url" href="#" target="_blank" rel="noopener"><span data-key="${path}.extraLinks.${j}.title"></span></a>`).join("")}
               </div>

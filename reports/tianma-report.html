@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="docx-page-size" content="A4">
+  <title>天麻火腿鸡双人就餐用户体验旅程诊断报告</title>
+  <style>
+:root {
+  --ff-body: 微软雅黑, Microsoft YaHei, PingFang SC;
+  --ff-heading: 微软雅黑, Microsoft YaHei, PingFang SC;
+  --ff-mono: Consolas, Source Code Pro, monospace;
+  --fs-body: 12pt;
+  --fs-small: 9pt;
+  --fs-h1: 20pt;
+  --fs-h2: 15pt;
+  --fs-h3: 13pt;
+  --fs-cover: 22pt;
+  --fs-cover-sub: 14pt;
+  --fs-cover-meta: 10pt;
+  --color-primary: #1565C0;
+  --color-heading: #1A237E;
+  --color-text: #212121;
+  --color-muted: #616161;
+  --color-border: #E0E0E0;
+  --color-surface: #F5F7FA;
+  --color-accent: #00897B;
+  --color-white: #FFFFFF;
+  --color-callout-bg: #EEF4FB;
+  --lh-body: 1.6;
+  --fw-bold: 700;
+  --fw-normal: 400;
+  --spacing-paragraph: 0.75em;
+  --spacing-section: 2.5em;
+  --margin-top: 2.5cm;
+  --margin-bottom: 2.0cm;
+  --margin-left: 2.5cm;
+  --margin-right: 2.5cm;
+  --page-content-width: 160mm;
+  --border-thin: 1px;
+  --border-strong: 3px;
+  --cell-pad: 6px;
+}
+@page {
+  margin: var(--margin-top) var(--margin-right) var(--margin-bottom) var(--margin-left);
+  @bottom-center { content: counter(page); font-size: var(--fs-small); color: var(--color-muted); }
+}
+@page cover { @bottom-center { content: none; } }
+section[role="cover"] { page: cover; }
+body {
+  max-width: var(--page-content-width);
+  margin-left: auto; margin-right: auto;
+  font-family: var(--ff-body); font-size: var(--fs-body);
+  color: var(--color-text); line-height: var(--lh-body);
+}
+p { font-family: var(--ff-body); font-size: var(--fs-body); color: var(--color-text);
+    line-height: var(--lh-body); text-align: justify;
+    margin-top: 0; margin-bottom: var(--spacing-paragraph); }
+p.body-text { text-indent: 2em; }
+h1 { font-family: var(--ff-heading); font-size: var(--fs-h1); font-weight: var(--fw-bold);
+     color: var(--color-white); background-color: var(--color-primary);
+     padding: var(--cell-pad); margin-top: var(--spacing-section); margin-bottom: var(--spacing-paragraph); }
+h2 { font-family: var(--ff-heading); font-size: var(--fs-h2); font-weight: var(--fw-bold);
+     color: var(--color-heading); border-bottom: var(--border-thin) solid var(--color-border);
+     padding-bottom: var(--cell-pad); margin-top: var(--spacing-section); margin-bottom: var(--spacing-paragraph); }
+h3 { font-family: var(--ff-heading); font-size: var(--fs-h3); font-weight: var(--fw-bold);
+     color: var(--color-primary); margin-top: var(--spacing-section); margin-bottom: var(--spacing-paragraph); }
+ul, ol { margin-top: 0; margin-bottom: var(--spacing-paragraph); }
+li { font-family: var(--ff-body); font-size: var(--fs-body); color: var(--color-text);
+     line-height: var(--lh-body); margin-bottom: var(--spacing-paragraph); }
+table { border-collapse: collapse; width: 100%; margin-bottom: var(--spacing-paragraph); }
+th, td { border: var(--border-thin) solid var(--color-border); padding: var(--cell-pad);
+         font-family: var(--ff-body); font-size: var(--fs-small); color: var(--color-text);
+         line-height: var(--lh-body); vertical-align: top; }
+th { background-color: var(--color-primary); color: var(--color-white); font-weight: var(--fw-bold); }
+pre { background-color: var(--color-surface); padding: var(--cell-pad); margin-bottom: var(--spacing-paragraph); }
+code { font-family: var(--ff-mono); font-size: var(--fs-small); color: var(--color-heading); }
+a { color: var(--color-primary); }
+.cover-section { text-align: center; padding-top: var(--spacing-section); }
+p.cover-kicker { text-align: center; font-size: var(--fs-cover-meta); color: var(--color-accent); font-weight: var(--fw-bold); }
+p.cover-title { text-align: center; font-size: var(--fs-cover); color: var(--color-heading); font-weight: var(--fw-bold); }
+p.cover-subtitle { text-align: center; font-size: var(--fs-cover-sub); color: var(--color-muted); }
+p.cover-meta { text-align: center; font-size: var(--fs-cover-meta); color: var(--color-muted); }
+p.cover-note { text-align: center; font-size: var(--fs-cover-meta); color: var(--color-muted); }
+nav.doc-toc { margin-top: var(--spacing-section); }
+p.toc-title { text-align: center; font-size: var(--fs-h2); font-weight: var(--fw-bold); color: var(--color-heading); }
+.toc-list, .toc-list ol, .toc-list ul { list-style: none; }
+.toc-list li { font-size: var(--fs-body); color: var(--color-text); margin-bottom: var(--spacing-paragraph); }
+.callout { border-left: var(--border-strong) solid var(--color-accent);
+           background-color: var(--color-callout-bg); padding: var(--cell-pad); }
+.executive-summary { background-color: var(--color-surface); padding: var(--cell-pad); }
+</style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:99;background:#fff;border-bottom:1px solid #e0e0e0;padding:10px 18px;font:14px/1.5 微软雅黑,sans-serif;display:flex;gap:16px;align-items:center"><a href="../website.html" style="color:#1565C0;text-decoration:none">← 返回「我的网站」</a><span style="color:#616161">天麻火腿鸡体验诊断报告 · 在线阅读</span></div>
+
+<section role="cover" class="cover-section">
+  <p class="cover-kicker">用户体验诊断 · EXPERIENCE DIAGNOSIS</p>
+  <p class="cover-title">天麻火腿鸡双人就餐<br>用户体验旅程诊断报告</p>
+  <p class="cover-subtitle">基于四张现场照片与 Nielsen Norman Group 旅程地图框架</p>
+  <p class="cover-meta">报告类型：现状诊断（Current-State Journey Diagnosis）</p>
+  <p class="cover-meta">研究对象：两位顾客冬季晚间就餐的一次完整消费旅程</p>
+  <p class="cover-meta">证据来源：用户提供的四张现场照片与场景口述</p>
+  <p class="cover-meta">报告日期：2026 年 12 月 1 日</p>
+  <p class="cover-note">用途：内部体验复盘与改进决策，不作为对外发布材料</p>
+</section>
+<section role="cover" class="cover-section">
+  <nav class="doc-toc" aria-label="文档目录">
+    <p class="toc-title">目录</p>
+    <ol class="toc-list"><li><a href="#section-1">一、执行摘要</a></li><li><a href="#section-2">二、方法论与最佳实践依据</a><ol><li><a href="#section-2-1">2.1 为什么选择旅程地图</a></li><li><a href="#section-2-2">2.2 采用混合式映射路径</a></li><li><a href="#section-2-3">2.3 服务蓝图视角的补充</a></li><li><a href="#section-2-4">2.4 证据分级与诚实边界</a></li></ol></li><li><a href="#section-3">三、研究范围、Actor 与场景</a><ol><li><a href="#section-3-1">3.1 Actor（主角）</a></li><li><a href="#section-3-2">3.2 Scenario and Expectations（场景与预期）</a></li><li><a href="#section-3-3">3.3 照片证据清单</a></li></ol></li><li><a href="#section-4">四、旅程地图：动作、心态与情绪</a><ol><li><a href="#section-4-1">4.1 阶段总览</a></li><li><a href="#section-4-2">4.2 情绪曲线</a></li><li><a href="#section-4-3">4.3 关键时刻（Moments of Truth）</a></li></ol></li><li><a href="#section-5">五、痛点诊断与服务蓝图根因</a><ol><li><a href="#section-5-1">5.1 痛点清单</a></li><li><a href="#section-5-2">5.2 服务蓝图视角的根因拆解</a></li><li><a href="#section-5-3">5.3 积极资产（不应被改掉的部分）</a></li></ol></li><li><a href="#section-6">六、机会点与优先级建议</a><ol><li><a href="#section-6-1">6.1 机会清单</a></li><li><a href="#section-6-2">6.2 优先级矩阵说明</a></li><li><a href="#section-6-3">6.3 未来状态旅程（目标）</a></li></ol></li><li><a href="#section-7">七、验证计划与衡量指标</a><ol><li><a href="#section-7-1">7.1 定性验证（补齐照片证据的缺口）</a></li><li><a href="#section-7-2">7.2 定量指标</a></li><li><a href="#section-7-3">7.3 小步实验建议</a></li></ol></li><li><a href="#section-8">八、研究局限与下一步</a></li><li><a href="#section-9">九、附录：方法来源与使用说明</a><ol><li><a href="#section-9-1">9.1 方法来源</a></li><li><a href="#section-9-2">9.2 照片与肖像使用说明</a></li><li><a href="#section-9-3">9.3 交付配套</a></li></ol></li></ol>
+  </nav>
+</section>
+
+<section role="body" data-page-restart="1">
+<h1 id="section-1">一、执行摘要</h1>
+<div class="executive-summary"><p class="callout">&nbsp;&nbsp;<strong>核心判断：</strong>体验结构为「先抑后扬」——谷底在候餐等位，峰值在砂锅上桌；改进重点不是推翻峰值，而是抬高谷底、缩短爬坡、延长高位。</p>
+<p class="body-text">本次诊断把一次双人晚餐拆成五个阶段：到店取号、候餐等位、入座点单、上菜品尝、餐后停留与分享。照片证据只覆盖了其中三个关键切面，但它们恰好构成了整条旅程的情绪骨架：<strong>从等位时的低位，跃升到上菜时的峰值，再回落到餐后舒适、愿意自拍分享的稳定高位</strong>。</p>
+<p class="body-text">核心结论如下：</p>
+<ol><li><strong>最大痛点在前厅，不在餐桌。</strong> 用户明确告知等位时前面约还有 30 个号。第一张照片中，两位顾客在街边自拍消磨时间，衣着厚重、背景是车流与店铺玻璃门，说明等位发生在缺少舒适设施与进度反馈的店外空间。这是整条旅程中唯一明显的情绪低谷，也是弃号风险与口碑损耗的高发点。</li><li><strong>峰值体验非常集中且已有雏形。</strong> 第二张照片里，砂锅居于桌面中心、汤色金黄、火腿片与红色枸杞丝点缀、炉火蓝色火焰可见，配菜、蘸水、饮品围绕摆放，构成了一幅「值得拍照」的开锅画面。这是无需增加硬件、只需标准化就能放大的高光时刻。</li><li><strong>餐后自拍是强烈的正向信号。</strong> 第三张照片中顾客仍在店内、手抚头发、表情放松，背景可见木格栅隔断与蓝底招牌（自拍镜像导致文字反向）。顾客愿意在餐后继续停留并自拍，说明环境具备「可出片」属性，也意味着门店已经拥有免费社交传播的种子，却尚未把它转化为可运营的闭环。</li><li><strong>体验结构可概括为「先抑后扬」。</strong> 若以 -5 到 +5 标记情绪，推测曲线为：到店取号 0 → 候餐等位 -3 → 入座点单 -1 → 上菜品尝 +4 → 餐后自拍 +3。改进的重点不是推翻现有峰值，而是<strong>抬高谷底、缩短爬坡、延长高位</strong>。</li></ol>
+<p class="body-text"><strong>优先行动建议（按投入产出比排序）：</strong> 等位进度可视化与预期管理；候餐区最低限度舒适化；上菜仪式感 SOP；桌面布局与配菜节奏优化；餐后打卡分享闭环。详见第六章。</p>
+</div>
+<h1 id="section-2">二、方法论与最佳实践依据</h1>
+<h2 id="section-2-1">2.1 为什么选择旅程地图</h2>
+<p class="body-text">本报告采用 <strong>Nielsen Norman Group《Journey Mapping 101》</strong> 作为主框架。该文将旅程地图定义为「一个人为达成目标所经历过程的可视化」，并明确旅程地图包含五个必备要素：<strong>Actor（主角）、Scenario and Expectations（场景与预期）、Journey Phases（旅程阶段）、Actions, Mindsets, and Emotions（动作、心态与情绪）、Opportunities（机会点）</strong>。本报告严格按这五要素组织第三、四、六章。</p>
+<p class="body-text">NN/g 同时指出，旅程地图适合「随时间展开、包含连续步骤或跨多个渠道」的场景，餐饮消费从到店、等位、入座、上菜到餐后分享，恰好符合这一条件。</p>
+<h2 id="section-2-2">2.2 采用混合式映射路径</h2>
+<p class="body-text">NN/g 在《Journey-Mapping Approaches》中比较了「假设优先」与「研究优先」两条路径，并推荐大多数团队采用混合路径：先用已有知识绘制现状假设图，再用用户研究校验，最后产出未来状态图。本次只有照片与自然观察，不足以支撑严格的研究优先流程，因此采用：</p>
+<ol><li><strong>假设优先：</strong> 基于用户口述与照片建立现状图（即本报告）。</li><li><strong>证据校验：</strong> 明确标注哪些结论有照片支撑、哪些只是推断。</li><li><strong>未来状态：</strong> 给出改进后的目标情绪曲线与验证指标，作为下一轮研究的假设。</li></ol>
+<h2 id="section-2-3">2.3 服务蓝图视角的补充</h2>
+<p class="body-text">NN/g 对旅程图与服务蓝图作了清晰区分：旅程图聚焦特定用户与场景；服务蓝图则把同一旅程连接到后台的人员、流程与系统，包含客户行动、前台行动、后台行动、支持流程与有形证据。本报告的痛点根因分析借用这一视角，把「等位久」拆成前厅接待、厨房产能、叫号机制、支持流程四层，避免只停留在表面抱怨。</p>
+<h2 id="section-2-4">2.4 证据分级与诚实边界</h2>
+<table><thead><tr><th>等级</th><th>含义</th><th>本报告中的使用方式</th></tr></thead><tbody><tr><td>A</td><td>用户明确陈述或照片直接可见</td><td>作为事实写入，例如「前面约 30 个号」「砂锅置于桌面中心」</td></tr><tr><td>B</td><td>基于照片的合理推断</td><td>标注「推断」，例如「等位缺少座位」「顾客情绪回升」</td></tr><tr><td>C</td><td>为构建完整旅程而提出的假设</td><td>标注「待验证」，例如「入座到上菜的等待时长」</td></tr></tbody></table>
+<p class="body-text">本报告<strong>不对口味、价格、服务话术、实际等位分钟数作事实陈述</strong>，因为照片无法证明这些内容。第四章的心态引语均为推断性表达，用「推断」标识，不冒充用户原话。</p>
+<h1 id="section-3">三、研究范围、Actor 与场景</h1>
+<h2 id="section-3-1">3.1 Actor（主角）</h2>
+<p class="body-text">本报告只聚焦<strong>一位顾客视角</strong>，与 NN/g「一张图只聚焦一个 actor」的建议一致。设定为：冬季晚间与同伴一起到店尝试天麻火腿鸡的顾客，穿着厚外套，愿意用手机记录就餐过程，对等候时间敏感，同时对特色菜品有尝试意愿与社交分享习惯。</p>
+<p class="body-text">同行者为第二位顾客，在部分照片中出现，但不单独绘制旅程；若要完整刻画双人互动，应另做一张同伴视角的旅程图。</p>
+<h2 id="section-3-2">3.2 Scenario and Expectations（场景与预期）</h2>
+<ul><li><strong>场景：</strong> 两位顾客在冬季晚间外出就餐，选择以天麻火腿鸡为招牌的餐厅，从到店取号到餐后离店。</li><li><strong>目标：</strong> 吃上一锅热乎、有地方特色的餐食，同时完成一次轻松的社交聚会。</li><li><strong>预期：</strong> 等候时间可被接受且可预期；入座后能感受到特色与上菜的仪式感；环境干净、有氛围，适合拍照；整体上「不虚此行」。</li><li><strong>预期来源：</strong> 季节（厚外套）与菜品属性（天麻火腿鸡为温补锅物）支持「暖身」预期；顾客主动拍照支持「社交记录」预期。两者均为推断，需在访谈中验证。</li></ul>
+<h2 id="section-3-3">3.3 照片证据清单</h2>
+<table><thead><tr><th>编号</th><th>对应阶段</th><th>画面证据（A 级）</th><th>可推断信息（B 级）</th><th>不可推断内容</th></tr></thead><tbody><tr><td>照片 1</td><td>候餐等位</td><td>两位顾客在街边自拍；背景有红色车辆经过、店铺玻璃门与店内暖光；顾客着厚外套；用户说明前面约 30 个号</td><td>等位发生在店外或门口；等候时间较长；顾客用自拍打发时间；缺少可见的等候进度反馈</td><td>实际等待分钟数；是否有叫号屏；是否提供凳子或饮水</td></tr><tr><td>照片 2</td><td>上菜品尝</td><td>黑色砂锅居中，汤色金黄，火腿片与红色丝状配料点缀；炉具蓝色火焰可见；周围有生菜、蒜瓣、蘸水两碗、饮品杯、印有熊猫图案的纸袋；木格栅隔断与墙上有告示</td><td>上菜具备视觉冲击力；桌面摆设较满；顾客正低头处理纸巾或餐具，注意力集中在餐桌</td><td>菜品口味；上菜等待时长；服务员话术与态度</td></tr><tr><td>照片 3</td><td>餐后停留与分享</td><td>顾客在店内自拍，一手抚头发，表情放松；背景有木格栅隔断、蓝底招牌（镜像文字）与明亮光线</td><td>餐后仍愿意停留；环境具备拍照条件；情绪较等位时明显回升</td><td>是否结账；对口味是否满意；是否发布到社交平台</td></tr><tr><td>照片 4</td><td>非旅程证据</td><td>黑板手写「Gemini Deep Research 报告 → workbuddy → PPT → 老板」等流程字样</td><td>这是用户期望的调研与汇报工作流，属于任务上下文，不纳入就餐旅程阶段</td><td>与餐厅体验相关的任何事实</td></tr></tbody></table>
+<p class="body-text">&gt; 说明：照片 4 反映的是「深度研究 → 报告 → PPT → 汇报」的作业流程，本报告与该流程一致：先做方法调研与照片观察，再产出诊断报告，再据此生成汇报 PPT。</p>
+<h1 id="section-4">四、旅程地图：动作、心态与情绪</h1>
+<h2 id="section-4-1">4.1 阶段总览</h2>
+<table><thead><tr><th>阶段</th><th>用户动作</th><th>心态与疑问（推断）</th><th>情绪分（-5 至 +5）</th><th>主要触点</th><th>证据等级</th></tr></thead><tbody><tr><td>1. 到店取号</td><td>到达门店、取号、确认前面约 30 个号</td><td>「30 个号大概要多久？我们该先逛逛还是就在这等？」</td><td>0</td><td>门头、取号台、号条</td><td>A（用户口述）</td></tr><tr><td>2. 候餐等位</td><td>在街边停留、自拍、观察车流与店内</td><td>「还要等多久？有没有地方坐？是不是该换一家？」</td><td>-3</td><td>店外空间、叫号方式、同伴陪伴</td><td>A + B（照片 1）</td></tr><tr><td>3. 入座点单</td><td>被叫号、入座、看菜单、下单</td><td>「终于进来了，点什么能最快吃上？」</td><td>-1</td><td>菜单、桌椅、服务员</td><td>待验证（无直接照片）</td></tr><tr><td>4. 上菜品尝</td><td>砂锅上桌、点火、分食、蘸水、配菜</td><td>「这锅看着就有食欲，先拍一张再吃。」</td><td>+4</td><td>砂锅呈现、炉火、配菜、蘸水、餐具</td><td>A + B（照片 2）</td></tr><tr><td>5. 餐后停留与分享</td><td>整理仪容、自拍、可能查看照片或社交平台</td><td>「这一顿挺值得记录，发不发呢？」</td><td>+3</td><td>店内环境、灯光、隔断、手机</td><td>A + B（照片 3）</td></tr></tbody></table>
+<h2 id="section-4-2">4.2 情绪曲线</h2>
+<pre><code class="lang-text">情绪
+ +5 |                                 ● 上菜品尝
+ +4 |                              ╱
+ +3 |                                             ● 餐后自拍
+ +2 |                           ╱                    ╲
+ +1 |                        ╱
+  0 |  ● 到店取号          ╱
+ -1 |                  ● 入座点单（待验证）
+ -2 |            ╱
+ -3 |      ● 候餐等位
+ -4 |
+ -5 +--------------------------------------------------------
+      到店取号   候餐等位   入座点单   上菜品尝   餐后自拍</code></pre>
+<p class="body-text">曲线读法：<strong>谷底在候餐等位，峰值在上菜品尝，餐后停留在高位但略有回落。</strong> 回落的可能原因是饱腹、准备结账离店，或缺少把满足感转化为分享行为的引导。这一段回落不是危机，而是尚未被利用的机会窗口。</p>
+<h2 id="section-4-3">4.3 关键时刻（Moments of Truth）</h2>
+<ol><li><strong>叫号与等待（负向关键时刻）：</strong> 用户知道前面有 30 个号，却不知道要等多久、能否坐下等。这一刻决定了顾客是否愿意留下、是否带着情绪入座。</li><li><strong>砂锅上桌（正向关键时刻）：</strong> 金黄汤色、火腿片、红色配料、蓝色炉火同时出现，形成强烈的视觉与嗅觉信号。这一刻可以抵消前面的一部分负面情绪。</li><li><strong>餐后自拍（传播关键时刻）：</strong> 顾客主动举起手机，说明环境已经「可出片」。门店若给出一点点引导，就可能把私人记录变成公共口碑。</li></ol>
+<h1 id="section-5">五、痛点诊断与服务蓝图根因</h1>
+<h2 id="section-5-1">5.1 痛点清单</h2>
+<table><thead><tr><th>编号</th><th>痛点</th><th>证据</th><th>影响</th><th>根因层次</th></tr></thead><tbody><tr><td>P1</td><td>等位时间长且前面约 30 个号，顾客只能打发时间</td><td>照片 1 + 用户口述</td><td>焦虑、无聊、弃号风险、对后续体验产生负面预设</td><td>前台接待与产能匹配</td></tr><tr><td>P2</td><td>等候进度不可见，缺少预计时长与阶段性反馈</td><td>照片 1 中顾客自拍而非看叫号屏（推断）</td><td>不确定性放大等待感；顾客无法安排时间</td><td>叫号机制与信息设计</td></tr><tr><td>P3</td><td>店外等候空间缺少舒适设施（座位、遮阴、饮水）</td><td>街边自拍、背景车流（推断）</td><td>身体疲劳叠加心理焦躁</td><td>前台空间与服务设计</td></tr><tr><td>P4</td><td>入座到上菜之间存在信息空白</td><td>无照片证据，标注为待验证</td><td>若同样无反馈，会二次拉低谷底</td><td>厨房出餐与前厅协同</td></tr><tr><td>P5</td><td>桌面摆设偏满，配菜、蘸水、饮品与砂锅同时占据台面</td><td>照片 2</td><td>取食与拍照都可能受影响，存在翻倒风险</td><td>上菜节奏与桌面动线</td></tr><tr><td>P6</td><td>顾客主动自拍，但门店未见打卡引导或分享钩子</td><td>照片 3</td><td>免费社交传播未被承接，餐后高位价值流失</td><td>营销支持流程</td></tr></tbody></table>
+<h2 id="section-5-2">5.2 服务蓝图视角的根因拆解</h2>
+<p class="body-text">以「等位久」为例，把表面问题拆到四层：</p>
+<ol><li><strong>顾客行动层：</strong> 到店取号 → 在街边等待 → 自拍消磨 → 被叫号入座。顾客能感知到的只有「号」和「时间」。</li><li><strong>前台行动层：</strong> 接待、叫号、引导入座。若叫号只靠口头或纸质号，缺少可视化进度，顾客的信息需求无法被满足。</li><li><strong>后台行动层：</strong> 厨房产能、翻台速度、锅物制作时长。天麻火腿鸡需要砂锅与炉具，出餐节奏可能与翻台不匹配，导致号源释放慢。</li><li><strong>支持流程层：</strong> 排队规则、预估时长算法、超时安抚机制、候餐区设计规范。若这些流程缺位，前厅只能被动承压。</li></ol>
+<p class="body-text"><strong>诊断判断：</strong> P1 与 P2 的根因主要在支持流程与信息设计，而不是单纯的「顾客耐心不足」。因此优先解不是要求顾客多等，而是让等待变得可预期、可忍受、可被补偿。</p>
+<h2 id="section-5-3">5.3 积极资产（不应被改掉的部分）</h2>
+<ul><li>砂锅与炉火的视觉呈现已经具备「峰值制造机」属性，应保持并标准化。</li><li>木格栅隔断与明亮光线构成适合自拍的背景，说明空间设计有隐性价值。</li><li>顾客在无引导情况下仍愿意餐后自拍，证明品牌有一批愿意记录的顾客，是后续口碑运营的基础。</li></ul>
+<h1 id="section-6">六、机会点与优先级建议</h1>
+<h2 id="section-6-1">6.1 机会清单</h2>
+<table><thead><tr><th>编号</th><th>机会点</th><th>具体动作</th><th>影响</th><th>投入</th><th>优先级</th><th>负责方（建议）</th></tr></thead><tbody><tr><td>O1</td><td>等位进度可视化</td><td>提供纸质号条写明「前面 N 桌 / 预计 M 分钟」；门口放叫号屏或二维码查询；过号时主动说明</td><td>高</td><td>低</td><td>P0</td><td>前厅主管</td></tr><tr><td>O2</td><td>超时安抚机制</td><td>等位超过 30 分钟赠送饮品或小食，并说明「锅里已经在准备」</td><td>高</td><td>中</td><td>P0</td><td>店长 / 前厅</td></tr><tr><td>O3</td><td>候餐区最低限度舒适化</td><td>在门口可放置长凳、遮阳伞、菜单样张与饮水；让等位从「站街边」变成「在店门口」</td><td>中高</td><td>中</td><td>P1</td><td>店长</td></tr><tr><td>O4</td><td>上菜仪式感 SOP</td><td>服务员上桌时点火展示 10 秒，讲一句「先喝汤再吃肉」，并提示「这锅很适合拍一张」</td><td>高</td><td>低</td><td>P0</td><td>前厅 + 厨师长</td></tr><tr><td>O5</td><td>桌面布局与配菜节奏</td><td>配菜分批上，先砂锅后配菜；蘸水靠外侧摆放；预留一个「拍照空位」</td><td>中</td><td>低</td><td>P1</td><td>前厅</td></tr><tr><td>O6</td><td>餐后分享闭环</td><td>在隔断区设置打卡角与话题提示；晒图可换小甜品或下次优惠券；店员在顾客拍照时主动让位</td><td>高</td><td>低</td><td>P0</td><td>营销 / 前厅</td></tr><tr><td>O7</td><td>入座到上菜的进度反馈</td><td>入座后告知预计上菜时间，超过则主动更新；补上照片证据缺口</td><td>中</td><td>低</td><td>P1</td><td>前厅 + 厨房</td></tr></tbody></table>
+<h2 id="section-6-2">6.2 优先级矩阵说明</h2>
+<ul><li><strong>P0（立即做）：</strong> O1、O2、O4、O6。共同特点是不需要装修或重设备，靠话术、号条、小物料与 SOP 就能落地，却直接作用于谷底与峰值。</li><li><strong>P1（一个月内）：</strong> O3、O5、O7。需要少量硬件或跨岗位协同，用于把体验曲线整体抬高并减少二次低谷。</li><li><strong>暂缓：</strong> 涉及厨房扩建、全面重装等重资产方案，在下一轮研究确认产能瓶颈后再评估。</li></ul>
+<h2 id="section-6-3">6.3 未来状态旅程（目标）</h2>
+<table><thead><tr><th>阶段</th><th>现状情绪</th><th>目标情绪</th><th>关键改变</th></tr></thead><tbody><tr><td>到店取号</td><td>0</td><td>+1</td><td>店员主动告知预估时长，号条信息完整</td></tr><tr><td>候餐等位</td><td>-3</td><td>-1</td><td>进度可见、有座位、有安抚，等待感显著缩短</td></tr><tr><td>入座点单</td><td>-1</td><td>+1</td><td>入座即有上菜预期与推荐话术</td></tr><tr><td>上菜品尝</td><td>+4</td><td>+5</td><td>点火展示 + 吃法讲解 + 拍照提示，峰值被强化</td></tr><tr><td>餐后自拍</td><td>+3</td><td>+5</td><td>打卡角与晒图激励，把满意度转成传播行为</td></tr></tbody></table>
+<p class="body-text">目标曲线：<strong>+1 → -1 → +1 → +5 → +5</strong>。核心不是让等位消失，而是让顾客「知道还要多久、被照顾着、并且一进门就感受到值得」。</p>
+<h1 id="section-7">七、验证计划与衡量指标</h1>
+<h2 id="section-7-1">7.1 定性验证（补齐照片证据的缺口）</h2>
+<ol><li><strong>深度访谈：</strong> 邀请 5 至 8 组近期顾客，围绕取号、等待、入座、上菜、餐后五个阶段复述经历，重点询问「等位时最在意什么」「上桌那刻的感受」「会不会拍照、为什么」。</li><li><strong>日记研究：</strong> NN/g 指出日记研究在旅程映射中使用率偏低，但特别适合跨时间、跨渠道的体验。可请顾客从决定就餐到餐后分享连续记录 24 小时。</li><li><strong>现场观察：</strong> 在工作日与周末各观察 2 个时段，记录叫号间隔、弃号数、候餐区停留行为、上菜后是否拍照。</li></ol>
+<h2 id="section-7-2">7.2 定量指标</h2>
+<table><thead><tr><th>指标</th><th>定义</th><th>目标方向</th><th>采集方式</th></tr></thead><tbody><tr><td>感知等待时长</td><td>顾客自评的等待分钟数与实际分钟数之差</td><td>差值缩小</td><td>出店简短问卷</td></tr><tr><td>弃号率</td><td>取号后未入座的比例</td><td>下降</td><td>叫号系统记录</td></tr><tr><td>候餐满意度</td><td>对等候环节的 1 至 5 分评分</td><td>提升</td><td>问卷</td></tr><tr><td>上菜拍照率</td><td>上菜后主动拍照的桌数占比</td><td>提升</td><td>现场观察</td></tr><tr><td>餐后晒图率</td><td>在社交平台发布相关内容的顾客占比</td><td>提升</td><td>话题标签与暗号核销</td></tr><tr><td>整体 NPS</td><td>推荐意愿净分</td><td>提升</td><td>餐后回访</td></tr></tbody></table>
+<h2 id="section-7-3">7.3 小步实验建议</h2>
+<ul><li><strong>实验 A：</strong> 一周内对半数取号顾客提供「前面 N 桌 / 预计 M 分钟」号条，对比候餐满意度与弃号率。</li><li><strong>实验 B：</strong> 服务员在上菜时增加 10 秒点火展示与拍照提示，对比上菜拍照率与点评关键词中「仪式感」的出现频次。</li><li><strong>实验 C：</strong> 设置简易打卡角与晒图暗号，对比两周内晒图核销量。</li></ul>
+<h1 id="section-8">八、研究局限与下一步</h1>
+<ol><li><strong>样本极小：</strong> 只有一次就餐、一位主视角顾客、三张有效体验照片，不能代表所有顾客。结论应视为「假设丰富的现状图」，而非统计结论。</li><li><strong>证据类型单一：</strong> 照片是自然观察，缺少访谈、日记与交易数据。心态与情绪均为推断，未经顾客本人确认。</li><li><strong>关键阶段缺失：</strong> 入座点单、结账离店没有影像证据，相关判断均标注为待验证。</li><li><strong>不可推断项已剥离：</strong> 口味、价格、服务态度、实际等待分钟数未纳入结论，避免以想象代替事实。</li><li><strong>下一步：</strong> 按 NN/g 的混合路径，用第七章的访谈与观察校验本报告，再产出「研究校验版旅程图」和「未来状态旅程图」；若发现等位瓶颈来自厨房产能，再单独用服务蓝图做后端流程诊断。</li></ol>
+<h1 id="section-9">九、附录：方法来源与使用说明</h1>
+<h2 id="section-9-1">9.1 方法来源</h2>
+<ul><li>Nielsen Norman Group, <strong>Journey Mapping 101</strong>（2026 年 11 月 13 日）：旅程地图定义、五要素、旅程图与体验图及服务蓝图的区别。https://nngroup.com/articles/journey-mapping-101</li><li>Nielsen Norman Group, <strong>Journey-Mapping Approaches: 2 Critical Decisions To Make Before You Begin</strong>：假设优先与研究优先的比较，以及混合路径推荐。https://nngroup.com/articles/journey-mapping-approaches/</li><li>Nielsen Norman Group, <strong>How Practitioners Create Journey Maps</strong>：访谈是最常用的研究方法，日记研究被低估但适合跨时间体验。https://nngroup.com/articles/journey-mapping-how/</li></ul>
+<h2 id="section-9-2">9.2 照片与肖像使用说明</h2>
+<p class="body-text">本报告使用的四张照片由用户提供，仅用于本次内部体验诊断与汇报。照片中包含可识别人物肖像与门店环境，<strong>未经当事人与门店授权，不得公开发布、用于商业宣传或对外传播</strong>。如后续需要对外使用，请替换为已获授权的素材或做充分匿名化处理。</p>
+<h2 id="section-9-3">9.3 交付配套</h2>
+<p class="body-text">本报告配套一份汇报 PPT，用于向团队或管理者快速呈现「现状情绪曲线 → 四大痛点 → P0 行动 → 验证指标」的决策链。</p>
+</section>
+</body>
+</html>

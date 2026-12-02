@@ -205,8 +205,8 @@ const SITE = {
           "基于四张就餐照片，采用 Nielsen Norman Group《Journey Mapping 101》五要素框架，梳理等位、入座点单、上菜品尝、餐后离店四个阶段的动作、心态与情绪。",
           "诊断结论是先抑后扬：候餐等位为谷底，砂锅上桌为峰值；最大痛点在前厅等位信息不透明，最大资产在餐桌呈现与可出片的餐后场景。报告中涉及的人脸已做马赛克处理。"
         ],
-        url: "reports/tianma-ux-diagnosis.docx",
-        urlText: "下载 Word 诊断报告",
+        url: "reports/tianma-report.html",
+        urlText: "在线查看诊断报告",
         highlights: [
           "NN/g 旅程地图五要素框架",
           "情绪曲线：等位 -3 → 上菜 +4 → 餐后 +3",
@@ -214,7 +214,7 @@ const SITE = {
           "P0 行动建议与验证指标"
         ],
         extraLinks: [
-          { title: "查看配套汇报 PPT", url: "reports/tianma-ux-diagnosis.pptx" }
+          { title: "在线查看汇报 PPT", url: "reports/tianma-slides.html" }
         ],
         preview: false,
         primary: false
