@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天麻火腿鸡 · 用餐体验四幕剧（写实版）</title>
+<style>
+  :root{--ink:#2B2D33;--blue:#234B80;--soft:#82A1C4;--gold:#D9A441;--red:#C85A45;--cream:#FFF7EA;--teal:#5FA8A0}
+  *{box-sizing:border-box}
+  body{margin:0;background:#F3EFE7;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",sans-serif;line-height:1.6}
+  .wrap{max-width:940px;margin:0 auto;padding:28px 18px 60px}
+  header{text-align:center;padding:20px 10px 12px}
+  .kicker{display:inline-block;background:#2B2D33;color:#fff;padding:5px 14px;border-radius:6px;font-size:12px;letter-spacing:.16em}
+  h1{font-size:clamp(28px,5vw,42px);margin:14px 0 6px;color:#1A3358;line-height:1.25}
+  header p{margin:0;color:#66707E;font-size:15px}
+  .evidence{margin:16px auto 0;max-width:760px;background:#FFF9F0;border:1px solid #E3D3B4;border-radius:12px;padding:12px 16px;font-size:13px;color:#6B5E48;text-align:left}
+  .evidence b{color:var(--blue)}
+  .panel{background:#fff;border-radius:18px;box-shadow:0 10px 28px rgba(35,75,128,.10);margin:24px 0;padding:16px}
+  .chapter{background:#2B2D33;color:#fff;padding:10px 14px;border-radius:8px;font-weight:800;font-size:18px;margin:2px 2px 12px;letter-spacing:.02em}
+  .chapter small{font-weight:400;color:#D3DBE5;font-size:12px;margin-left:8px}
+  .scene{border-radius:12px}
+  .frame{position:relative;border-radius:12px;overflow:hidden;background:var(--cream);line-height:0}
+  .frame + .frame{margin-top:12px}
+  .scene img{display:block;width:100%;height:auto}
+  .stag{position:absolute;left:10px;top:10px;background:#E8A33D;color:#fff;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:700;line-height:1.5;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+  .stag.blue{background:var(--blue)}
+  .bubble{position:absolute;max-width:34%;padding:9px 13px;background:#fff;border:2px solid var(--blue);border-radius:14px;font-size:14px;line-height:1.45;box-shadow:0 3px 0 rgba(35,75,128,.12);line-height:1.45}
+  .bubble::after{content:"";position:absolute;bottom:-10px;left:20px;border:9px solid transparent;border-top-color:var(--blue)}
+  .bubble::before{content:"";position:absolute;bottom:-6px;left:22px;border:7px solid transparent;border-top-color:#fff;z-index:1}
+  .b.tl{left:3%;top:16%}.b.tr{right:3%;top:14%}.b.bl{left:3%;bottom:10%}.b.br{right:3%;bottom:10%}
+  .b.tr::after{left:auto;right:20px}.b.tr::before{left:auto;right:22px}
+  .b.br::after{left:auto;right:20px}.b.br::before{left:auto;right:22px}
+  .metric{position:absolute;right:14px;top:14px;width:158px;height:132px;background:#FFF4D6;border:3px solid var(--gold);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.14);font-size:12px;color:#6B5E48;line-height:1.3}
+  .metric b{font-size:18px;color:var(--red);line-height:1.2}
+  .metric span{font-size:11px;color:#8B7A5C}
+  .metric.blue{border-color:var(--blue);background:#EEF3F9}.metric.blue b{color:var(--blue)}
+  .narr{margin:12px 4px 0;font-size:14px;color:#5A6270}
+  .narr b{color:var(--blue)}
+  .quick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 2px 0}
+  .quick div{background:#F1F6FB;border-top:4px solid var(--blue);border-radius:8px;padding:8px;font-size:12px;color:#3D4A5A;text-align:center}
+  .quick strong{display:block;color:var(--blue);font-size:13px}
+  .check{margin:14px 2px 0;background:#FBFAF6;border:2px solid var(--blue);border-radius:12px;padding:12px 16px}
+  .check h3{margin:0 0 8px;font-size:15px;color:var(--blue)}
+  .check p{margin:6px 0;font-size:13px}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 2px 0}
+  .kpis div{background:#EEF3F9;border-radius:8px;padding:10px;text-align:center;font-size:12px;color:#5A6270}
+  .kpis b{display:block;font-size:16px;color:var(--blue)}
+  .end{background:#1A3358;border-radius:14px;padding:34px 20px;text-align:center;color:#fff;margin-top:22px}
+  .end h2{font-size:clamp(24px,4vw,34px);margin:0 0 10px}
+  .end p{color:#D3DBE5;margin:0;font-size:14px}
+  footer{text-align:center;color:#8A7C68;font-size:12px;margin-top:22px}
+  @media(max-width:640px){.bubble{font-size:12px;max-width:42%}.metric{transform:scale(.82);transform-origin:top right}.quick{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="kicker">咨询漫画 · 四幕剧 · 写实版</span>
+    <h1>天麻火腿鸡<br>用餐体验诊断四幕剧</h1>
+    <p>两个人 · 四张照片 · 一条先抑后扬的情绪曲线</p>
+    <div class="evidence">
+      <b>证据等级</b>　A 级：照片直接可见（长队、砂锅、蓝焰、餐后自拍）　│　B 级：行为推断（等待焦虑、出片条件）　│　C 级：设计假设（改进后状态）<br>
+      <b>口径说明</b>　所有评分为基于照片与行为的诊断推断，非实测；口味、价格、服务态度、实际等候分钟数未作事实陈述。
+    </div>
+  </header>
+
+  <!-- 第一幕·起 -->
+  <section class="panel">
+    <div class="chapter">第一幕·起：到店取号，期待撞上 30 个号 <small>情绪 0 → -1</small></div>
+    <div class="scene">
+      <div class="frame">
+        <img src="realistic_panels/panel_01.png" alt="情侣在店门口取号机前，男生拿着排队号条，女生探头看向店内">
+        <div class="stag">中景 | 到店取号</div>
+        <div class="bubble b tl">听说这家很绝！</div>
+        <div class="bubble b bl">前面…30 个号？</div>
+        <div class="metric"><b>5.0 / 5.0</b>到店期待值<span>（诊断推断）</span></div>
+      </div>
+    </div>
+    <p class="narr">开场很好：有期待、有目标。但号条只给“号数”、不给“预计时长”，顾客拿到的是数字，失去的是<b>掌控感</b>——后面所有焦虑从这里开始。</p>
+  </section>
+
+  <!-- 第一幕·续 -->
+  <section class="panel">
+    <div class="chapter">第一幕·续：等位谷底 -3，街边自拍是求救信号 <small>情绪 -3</small></div>
+    <div class="scene">
+      <div class="frame">
+        <img src="realistic_panels/panel_02.png" alt="夜晚街边，两人坐在店门口台阶上等位，男生刷手机，女生抱膝">
+        <div class="stag">近景 | 街边等位</div>
+        <div class="bubble b tl">还有 29…28…</div>
+        <div class="bubble b bl">先拍张照吧。</div>
+        <div class="metric"><b>-3</b>候餐情绪谷底<span>叫号透明度 1.0 / 5.0</span></div>
+      </div>
+      <div class="frame">
+        <img src="realistic_panels/panel_03.png" alt="女生举起手机与男生自拍，背景红色汽车驶过">
+        <div class="stag">中景 | 等位自拍</div>
+        <div class="bubble b tl">无聊到发光。</div>
+        <div class="bubble b br">拍完继续等…</div>
+      </div>
+    </div>
+    <p class="narr">没有座位、没有进度、没有安抚。自拍看似轻松，其实是在把“不可控的等待”变成可打发的时间。<b>根因在前厅信息设计与翻台协同，不在顾客耐心。</b></p>
+  </section>
+
+  <!-- 第二幕·深挖 -->
+  <section class="panel">
+    <div class="chapter">第二幕·深挖：服务蓝图「可见线」与三项结构缺口 <small>根因定位</small></div>
+    <div class="scene">
+      <div class="frame">
+        <img src="realistic_panels/panel_04.png" alt="画面被发光虚线分为上下两半：上半顾客排队与空白叫号屏，下半后厨与传菜口">
+        <div class="stag blue">服务蓝图 | 前台 ↔ 后台</div>
+        <div class="metric blue"><b>3 项</b>结构缺口<span>而非顾客耐心问题</span></div>
+      </div>
+    </div>
+    <p class="narr">顾客看得见的是“等太久、没座位、没进度”；顾客看不见的是叫号信息、出餐节奏与候餐支持三处缺位。<b>把“可见线”重新立起来，才是低成本的改法。</b></p>
+  </section>
+
+  <!-- 第三幕·转 -->
+  <section class="panel">
+    <div class="chapter">第三幕·转：砂锅上桌，峰值 +4 <small>产品优势已具备</small></div>
+    <div class="scene">
+      <div class="frame">
+        <img src="realistic_panels/panel_05.png" alt="大理石桌面黑色砂锅蓝焰上桌，金黄鸡汤翻滚，背景两人惊喜">
+        <div class="stag">特写 | 蓝焰开锅</div>
+        <div class="bubble b tl">哇——这锅会冒火！</div>
+        <div class="bubble b bl">先拍为敬！</div>
+        <div class="metric"><b>+4</b>上菜情绪峰值<span>出片条件 5.0 / 5.0</span></div>
+      </div>
+    </div>
+    <div class="quick">
+      <div><strong>① 号条预估</strong>前面 N 桌 / 预计 M 分钟</div>
+      <div><strong>② 超时安抚</strong>超 30 分钟赠饮 + 进度说明</div>
+      <div><strong>③ 点火 SOP</strong>10 秒展示 + 一句吃法</div>
+      <div><strong>④ 拍照提示</strong>一句话告诉顾客怎么拍</div>
+      <div><strong>⑤ 打卡角</strong>承接餐后晒图</div>
+    </div>
+    <p class="narr"><b>5 项速赢微改造</b>都不需要装修或重设备，可在一周内试运行。峰值条件本来就存在，只需稳定复制。</p>
+  </section>
+
+  <!-- 第三幕·高光 -->
+  <section class="panel">
+    <div class="chapter">第三幕·高光：餐后自拍，口碑入口没接住 <small>Peak-End 断点</small></div>
+    <div class="scene">
+      <div class="frame">
+        <img src="realistic_panels/panel_06.png" alt="服务员点火离开，男生举手机拍摄砂锅，女生比耶，蓝焰窜起">
+        <div class="stag">近景 | 点火仪式</div>
+        <div class="bubble b tl">拍到了！</div>
+        <div class="bubble b br">这 10 秒值了。</div>
+      </div>
+      <div class="frame">
+        <img src="realistic_panels/panel_07.png" alt="火锅店门口木格栅前两人举手机自拍，前景是吃完的砂锅碗盘">
+        <div class="stag">中景 | 餐后自拍</div>
+        <div class="bubble b bl">这张能发朋友圈！</div>
+        <div class="metric"><b>0 / 5.0</b>传播承接现状<span>目标 4.0 / 5.0</span></div>
+      </div>
+    </div>
+    <p class="narr">木格栅、蓝底招牌与自然光已构成“可出片”背景。顾客已经在帮门店记录，但现场没有打卡角、话题提示或晒图激励。<b>峰值已高，结尾没被接住。</b></p>
+  </section>
+
+  <!-- 第四幕·结 -->
+  <section class="panel">
+    <div class="chapter">第四幕·结：先让等待可预期，再让峰值被记住 <small>行动与验证</small></div>
+    <div class="scene">
+      <div class="frame">
+        <img src="realistic_panels/panel_08.png" alt="明亮店铺门口叫号显示屏、号条标注桌数与分钟，角落打卡角与绿植，两人轻松坐下等候">
+        <div class="stag blue">改进后理想状态</div>
+        <div class="metric blue"><b>0 装修</b>五项均可轻物料试运行<span>不虚构回本天数</span></div>
+      </div>
+    </div>
+    <div class="check">
+      <h3>明天就能启动的 3 件小事</h3>
+      <p>□ 行动 1：把号条改成「前面 N 桌 / 预计 M 分钟」，前厅口头同步一次。</p>
+      <p>□ 行动 2：上菜点火展示 10 秒 + 一句吃法 + 一句拍照提示，当餐试跑。</p>
+      <p>□ 行动 3：在餐后区域放一个轻量打卡提示牌，收集晒图并核销。</p>
+    </div>
+    <div class="kpis">
+      <div><b>弃号率</b>验证等待可预期</div>
+      <div><b>候餐满意度</b>验证谷底被抬高</div>
+      <div><b>晒图率</b>验证峰值被延长</div>
+    </div>
+    <p class="narr">这一版<b>不编造“17 天回本”</b>：没有真实客流与毛利数据，就不做假测算。先用三项指标验证，再谈投入产出。</p>
+  </section>
+
+  <div class="end">
+    <h2>先让等待可预期<br>再让峰值被记住</h2>
+    <p>天麻火腿鸡 · 用户体验旅程诊断 · 2026.12 · 基于 NN/g 旅程地图与现场照片</p>
+  </div>
+  <footer>画面为写实漫画化演绎，人物为虚构形象 · 评分均为诊断推断而非实测 · 仅供内部交流</footer>
+</div>
+</body>
+</html>

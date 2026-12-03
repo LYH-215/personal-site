@@ -313,6 +313,40 @@ h1, h2, h3, h4 {
 .preview-fallback .icon { color: var(--brand); }
 .preview-fallback h4 { font-size: 17px; margin: 14px 0 8px; }
 
+/* ---------------- 写实漫画版展示（第三部分） ---------------- */
+.comic-showcase {
+  padding: 26px 28px 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.comic-showcase-title { font-size: 24px; margin-top: 10px; }
+.comic-showcase .section-desc { margin-bottom: 20px; }
+.comic-cover-link {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  transition: border-color 0.2s ease;
+}
+.comic-cover-link:hover { border-color: var(--brand); }
+.comic-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.35s ease;
+}
+.comic-cover-link:hover .comic-cover { transform: scale(1.015); }
+@media (max-width: 720px) {
+  .comic-showcase { padding: 20px 18px 22px; }
+  .comic-cover { max-height: 300px; }
+}
+
 /* ---------------- 功能 / 链接 / 项目 ---------------- */
 .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .feature-card { padding: 24px 24px 26px; }
