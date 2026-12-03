@@ -220,6 +220,22 @@
             </div>
           </div>
 
+          ${it.comic ? `
+          <div class="comic-showcase reveal" style="margin-bottom:38px">
+            <div class="section-head">
+              <span class="eyebrow">写实漫画版</span>
+              <h3 class="section-title comic-showcase-title" data-key="${path}.comic.title"></h3>
+              <p class="section-desc" data-key="${path}.comic.desc"></p>
+            </div>
+            <a class="comic-cover-link" data-key-href="${path}.comic.url" href="#" target="_blank" rel="noopener">
+              <img class="comic-cover" src="${it.comic.cover}" alt="天麻火腿鸡体验诊断写实漫画版封面">
+            </a>
+            <div class="hero-actions" style="margin-top:18px">
+              <a class="btn btn-primary" data-key-href="${path}.comic.url" href="#" target="_blank" rel="noopener">查看完整漫画${icon("arrow-right")}</a>
+              <a class="btn btn-ghost" data-key-href="${path}.comic.pdf" href="#" target="_blank" rel="noopener">下载 PDF${icon("arrow-right")}</a>
+            </div>
+          </div>` : ""}
+
           <div class="split">
             <div class="reveal">
               <div class="prose" data-key="${path}.intro"></div>
@@ -235,22 +251,6 @@
               <ul class="dot-list" data-list="${path}.highlights" data-item="chipList"></ul>
             </div>
           </div>
-
-          ${it.comic ? `
-          <div class="comic-showcase reveal" style="margin-top:36px">
-            <div class="section-head">
-              <span class="eyebrow">写实漫画版</span>
-              <h3 class="section-title comic-showcase-title" data-key="${path}.comic.title"></h3>
-              <p class="section-desc" data-key="${path}.comic.desc"></p>
-            </div>
-            <a class="comic-cover-link" data-key-href="${path}.comic.url" href="#" target="_blank" rel="noopener">
-              <img class="comic-cover" src="${it.comic.cover}" alt="天麻火腿鸡体验诊断写实漫画版封面">
-            </a>
-            <div class="hero-actions" style="margin-top:18px">
-              <a class="btn btn-primary" data-key-href="${path}.comic.url" href="#" target="_blank" rel="noopener">查看完整漫画${icon("arrow-right")}</a>
-              <a class="btn btn-ghost" data-key-href="${path}.comic.pdf" href="#" target="_blank" rel="noopener">下载 PDF${icon("arrow-right")}</a>
-            </div>
-          </div>` : ""}
 
           ${it.preview ? `
           <div class="preview-box reveal" id="previewBox" style="margin-top:36px">
