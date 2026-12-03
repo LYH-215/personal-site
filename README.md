@@ -51,6 +51,7 @@ style.css    样式文件（正式简约风格）
 - 01 四六级网站的预览地址同时取 `myWebsite.url`；若目标站禁止被嵌入，会自动显示「在新窗口打开」的兜底提示。
 - 03 体验诊断报告已改为在线查看：`reports/tianma-report.html` 是网页版报告，`reports/tianma-slides.html` 是 15 页 PPT 图片流；不再提供文件下载，照片人脸已做马赛克处理。
 - 03 的写实漫画版在 `reports/tianma-comic/`：完整页面为 `index.html`，长图 `comic-long.png`，PDF `comic.pdf`，8 张分镜在 `realistic_panels/`；展示入口由 `content.js` 的 `myWorks.list[2].comic` 控制，封面图为 `comic-cover.png`。
+- 漫画页图片使用 WebP（`realistic_panels/panel_0X.webp`，8 张合计约 1.5 MB，原 PNG 仅作备份、页面不引用）；以后替换分镜时请同步生成对应 WebP。
 - 关闭预览：把 `myWebsite.showPreview` 改为 `false`。
 - 个人照片：放进 `assets/img/`，在 `profile.avatar` 里写路径即可。
 
