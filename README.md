@@ -53,8 +53,8 @@ style.css    样式文件（正式简约风格）
 - 两个作品统一写在 `content.js` 的 `myWorks.list`，可自由增删、调整顺序。
 - 01 四六级网站的预览地址同时取 `myWebsite.url`；若目标站禁止被嵌入，会自动显示「在新窗口打开」的兜底提示。
 - 天麻火腿鸡体验诊断已移至 `index.html`「团队项目」版块：报告 `reports/tianma-report.html`、PPT `reports/tianma-slides.html`、写实漫画 `reports/tianma-comic/index.html`，均在 `content.js` 的 `teamProjects.list[1]` 中配置；不再提供文件下载，照片人脸已做马赛克处理。
-- 写实漫画版在 `reports/tianma-comic/`：完整页面为 `index.html`，长图 `comic-long.png`，PDF `comic.pdf`，8 张分镜在 `realistic_panels/`；展示入口由 `teamProjects.list[1].comic` 控制，封面图为 `comic-cover.png`。
-- 漫画页图片使用 WebP（`realistic_panels/panel_0X.webp`，8 张合计约 1.5 MB，原 PNG 仅作备份、页面不引用）；以后替换分镜时请同步生成对应 WebP。
+- 精修版漫画在 `reports/tianma-comic/`：完整页面为 `index.html`，长图 `comic-long.png`，PDF `comic.pdf`，8 张分镜在 `panels/`；展示入口由 `teamProjects.list[1].comic` 控制，封面图为 `comic-cover.png`。
+- 漫画页图片使用 WebP（`panels/panel_0X.webp`，8 张合计约 2.3 MB）；`realistic_panels/` 为旧版分镜备份，页面不再引用。以后替换分镜时请同步生成对应 WebP 与长图/PDF。
 - 关闭预览：把 `myWebsite.showPreview` 改为 `false`。
 - 个人照片：放进 `assets/img/`，在 `profile.avatar` 里写路径即可。
 

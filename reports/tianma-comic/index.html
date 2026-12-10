@@ -3,80 +3,239 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>天麻火腿鸡 · 用餐体验四幕剧（写实版）</title>
+<title>天麻火腿鸡 · 用餐体验四幕剧（精修版）</title>
 <style>
-  :root{--ink:#2B2D33;--blue:#234B80;--soft:#82A1C4;--gold:#D9A441;--red:#C85A45;--cream:#FFF7EA;--teal:#5FA8A0}
+  :root{
+    --ink:#2B2D33; --blue:#234B80; --soft:#82A1C4; --gold:#D9A441;
+    --red:#C85A45; --cream:#FFF7EA; --teal:#5FA8A0; --paper:#F3EFE7;
+    --line:#E3D9C6; --muted:#66707E;
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:#F3EFE7;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",sans-serif;line-height:1.6}
-  .wrap{max-width:940px;margin:0 auto;padding:28px 18px 60px}
-  header{text-align:center;padding:20px 10px 12px}
-  .kicker{display:inline-block;background:#2B2D33;color:#fff;padding:5px 14px;border-radius:6px;font-size:12px;letter-spacing:.16em}
-  h1{font-size:clamp(28px,5vw,42px);margin:14px 0 6px;color:#1A3358;line-height:1.25}
-  header p{margin:0;color:#66707E;font-size:15px}
-  .evidence{margin:16px auto 0;max-width:760px;background:#FFF9F0;border:1px solid #E3D3B4;border-radius:12px;padding:12px 16px;font-size:13px;color:#6B5E48;text-align:left}
-  .evidence b{color:var(--blue)}
-  .panel{background:#fff;border-radius:18px;box-shadow:0 10px 28px rgba(35,75,128,.10);margin:24px 0;padding:16px}
-  .chapter{background:#2B2D33;color:#fff;padding:10px 14px;border-radius:8px;font-weight:800;font-size:18px;margin:2px 2px 12px;letter-spacing:.02em}
-  .chapter small{font-weight:400;color:#D3DBE5;font-size:12px;margin-left:8px}
-  .scene{border-radius:12px}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px 64px}
+
+  /* ===== 嵌入说明栏 ===== */
+  .integrate{background:#fff;border-bottom:1px solid var(--line);padding:18px 0;font-size:13px;color:#5A6270}
+  .integrate .inner{max-width:980px;margin:0 auto;padding:0 18px}
+  .integrate h4{margin:0 0 8px;font-size:14px;color:var(--blue)}
+  .integrate code{background:#F4F6F9;border:1px solid #E3E8EF;border-radius:6px;padding:8px 10px;
+    display:block;white-space:pre-wrap;word-break:break-all;font-family:Consolas,Monaco,monospace;font-size:12px;color:#374151;
+    margin:6px 0 10px;line-height:1.5}
+  .integrate button{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:6px 14px;
+    cursor:pointer;font-size:12px;margin-right:8px}
+  .integrate p{margin:6px 0}
+  .integrate .tips{color:#8A7C68;font-size:12px}
+
+  /* ===== Hero ===== */
+  .hero{position:relative;border-radius:0 0 24px 24px;overflow:hidden;margin:0 -18px 0;
+    min-height:430px;display:flex;align-items:flex-end;color:#fff}
+  .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 42%;
+    filter:brightness(.62) saturate(.95)}
+  .hero::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(12,20,32,.15) 0%,rgba(12,20,32,.35) 45%,rgba(18,32,56,.88) 100%)}
+  .hero-in{position:relative;z-index:2;padding:44px 34px 30px;max-width:940px;margin:0 auto;width:100%}
+  .kicker{display:inline-block;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,.3);color:#fff;padding:6px 14px;border-radius:20px;
+    font-size:12px;letter-spacing:.12em}
+  .hero h1{margin:16px 0 8px;font-size:clamp(30px,5.4vw,50px);line-height:1.18;letter-spacing:.02em;
+    text-shadow:0 3px 16px rgba(0,0,0,.4);color:#fff}
+  .hero .sub{font-size:clamp(15px,2vw,18px);color:#F5E9D5;margin:0 0 14px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:8px}
+  .hero .meta span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+    color:#fff;padding:5px 12px;border-radius:20px;font-size:12px;backdrop-filter:blur(4px)}
+  .hero .meta span b{color:#F6C96B}
+
+  .wrap{max-width:940px;margin:0 auto;padding:26px 18px 60px}
+  .upgrade{background:linear-gradient(135deg,#FFF9F0,#FFF3E2);border:1px solid #E8D5B0;border-radius:14px;
+    padding:16px 20px;margin:22px 0 6px;position:relative;overflow:hidden}
+  .upgrade h3{margin:0 0 8px;font-size:16px;color:#8A5A1E;display:flex;align-items:center;gap:8px}
+  .upgrade .badge{background:var(--red);color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;
+    padding:3px 8px;border-radius:5px}
+  .upgrade ul{margin:0;padding-left:20px;color:#6B5E48;font-size:13.5px}
+  .upgrade li{margin:4px 0}
+  .upgrade b{color:#9A4B2E}
+
+  .section-title{margin:34px 2px 14px;display:flex;align-items:baseline;gap:12px}
+  .section-title h2{font-size:22px;margin:0;color:#1A3358}
+  .section-title span{font-size:12px;color:#8A7C68;letter-spacing:.05em}
+
+  /* ===== 流程总览 ===== */
+  .flow{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(35,75,128,.09);padding:22px 20px}
+  .curve{width:100%;height:210px;display:block;margin:4px 0 10px}
+  .stages{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:8px}
+  .stage{background:#F8FAFD;border:1px solid #E2EAF4;border-radius:12px;padding:11px 10px;text-align:center;position:relative}
+  .stage .n{font-size:11px;color:var(--soft);font-weight:700;letter-spacing:.06em}
+  .stage h4{margin:5px 0 6px;font-size:14px;color:var(--blue)}
+  .stage .score{font-size:19px;font-weight:800;line-height:1}
+  .stage .score.low{color:var(--red)} .stage .score.high{color:#2F8F6B} .stage .score.mid{color:var(--gold)}
+  .stage .ev{font-size:10.5px;color:#8A7C68;margin-top:7px;line-height:1.4}
+  .stage .ev.new::before{content:"新 ";background:var(--red);color:#fff;border-radius:3px;padding:0 3px;font-weight:700;margin-right:2px}
+  @media(max-width:720px){.stages{grid-template-columns:repeat(2,1fr)}.stage:last-child{grid-column:1/-1}}
+
+  /* ===== 漫画 ===== */
+  .panel{background:#fff;border-radius:18px;box-shadow:0 10px 28px rgba(35,75,128,.10);margin:22px 0;padding:16px}
+  .chapter{background:#2B2D33;color:#fff;padding:11px 15px;border-radius:9px;font-weight:800;font-size:17px;
+    margin:2px 2px 13px;letter-spacing:.02em;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .chapter small{font-weight:400;color:#D3DBE5;font-size:12px;white-space:nowrap}
   .frame{position:relative;border-radius:12px;overflow:hidden;background:var(--cream);line-height:0}
   .frame + .frame{margin-top:12px}
   .scene img{display:block;width:100%;height:auto}
-  .stag{position:absolute;left:10px;top:10px;background:#E8A33D;color:#fff;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:700;line-height:1.5;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+  .stag{position:absolute;left:10px;top:10px;background:#E8A33D;color:#fff;padding:5px 11px;
+    border-radius:5px;font-size:12px;font-weight:700;line-height:1.5;box-shadow:0 2px 6px rgba(0,0,0,.22)}
   .stag.blue{background:var(--blue)}
-  .bubble{position:absolute;max-width:34%;padding:9px 13px;background:#fff;border:2px solid var(--blue);border-radius:14px;font-size:14px;line-height:1.45;box-shadow:0 3px 0 rgba(35,75,128,.12);line-height:1.45}
+  .bubble{position:absolute;max-width:33%;padding:9px 14px;background:#fff;border:2px solid var(--blue);
+    border-radius:14px;font-size:14px;line-height:1.45;box-shadow:0 3px 0 rgba(35,75,128,.14);line-height:1.45}
   .bubble::after{content:"";position:absolute;bottom:-10px;left:20px;border:9px solid transparent;border-top-color:var(--blue)}
   .bubble::before{content:"";position:absolute;bottom:-6px;left:22px;border:7px solid transparent;border-top-color:#fff;z-index:1}
   .b.tl{left:3%;top:16%}.b.tr{right:3%;top:14%}.b.bl{left:3%;bottom:10%}.b.br{right:3%;bottom:10%}
   .b.tr::after{left:auto;right:20px}.b.tr::before{left:auto;right:22px}
   .b.br::after{left:auto;right:20px}.b.br::before{left:auto;right:22px}
-  .metric{position:absolute;right:14px;top:14px;width:158px;height:132px;background:#FFF4D6;border:3px solid var(--gold);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.14);font-size:12px;color:#6B5E48;line-height:1.3}
-  .metric b{font-size:18px;color:var(--red);line-height:1.2}
+  .metric{position:absolute;right:14px;top:14px;width:160px;height:134px;background:#FFF4D6;
+    border:3px solid var(--gold);border-radius:50%;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.16);font-size:12px;
+    color:#6B5E48;line-height:1.3}
+  .metric b{font-size:19px;color:var(--red);line-height:1.2}
   .metric span{font-size:11px;color:#8B7A5C}
   .metric.blue{border-color:var(--blue);background:#EEF3F9}.metric.blue b{color:var(--blue)}
-  .narr{margin:12px 4px 0;font-size:14px;color:#5A6270}
+  .narr{margin:13px 4px 0;font-size:14px;color:#5A6270}
   .narr b{color:var(--blue)}
+
   .quick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 2px 0}
-  .quick div{background:#F1F6FB;border-top:4px solid var(--blue);border-radius:8px;padding:8px;font-size:12px;color:#3D4A5A;text-align:center}
-  .quick strong{display:block;color:var(--blue);font-size:13px}
-  .check{margin:14px 2px 0;background:#FBFAF6;border:2px solid var(--blue);border-radius:12px;padding:12px 16px}
+  .quick div{background:#F1F6FB;border-top:4px solid var(--blue);border-radius:8px;padding:9px 8px;
+    font-size:12px;color:#3D4A5A;text-align:center}
+  .quick strong{display:block;color:var(--blue);font-size:13px;margin-bottom:2px}
+  .check{margin:14px 2px 0;background:#FBFAF6;border:2px solid var(--blue);border-radius:12px;padding:13px 16px}
   .check h3{margin:0 0 8px;font-size:15px;color:var(--blue)}
   .check p{margin:6px 0;font-size:13px}
   .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 2px 0}
-  .kpis div{background:#EEF3F9;border-radius:8px;padding:10px;text-align:center;font-size:12px;color:#5A6270}
-  .kpis b{display:block;font-size:16px;color:var(--blue)}
-  .end{background:#1A3358;border-radius:14px;padding:34px 20px;text-align:center;color:#fff;margin-top:22px}
-  .end h2{font-size:clamp(24px,4vw,34px);margin:0 0 10px}
-  .end p{color:#D3DBE5;margin:0;font-size:14px}
-  footer{text-align:center;color:#8A7C68;font-size:12px;margin-top:22px}
-  @media(max-width:640px){.bubble{font-size:12px;max-width:42%}.metric{transform:scale(.82);transform-origin:top right}.quick{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr}}
+  .kpis div{background:#EEF3F9;border-radius:8px;padding:11px;text-align:center;font-size:12px;color:#5A6270}
+  .kpis b{display:block;font-size:16px;color:var(--blue);margin-bottom:2px}
+
+  /* ===== 新洞察 ===== */
+  .insights{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .ins{background:#fff;border:1px solid var(--blue);border-radius:14px;padding:16px 18px;position:relative}
+  .ins .tag{position:absolute;right:14px;top:14px;background:#FDECEA;color:var(--red);font-size:10px;
+    font-weight:800;padding:3px 8px;border-radius:5px}
+  .ins h4{margin:0 0 4px;font-size:16px;color:var(--blue)}
+  .ins .lvl{font-size:11px;color:#8A7C68;margin-bottom:8px}
+  .ins p{margin:6px 0;font-size:13.5px;color:#5A6270}
+  .ins .fix{margin-top:10px;background:#F1F6FB;border-left:3px solid var(--blue);padding:8px 11px;
+    border-radius:0 6px 6px 0;font-size:12.5px;color:#3D4A5A}
+  .ins .fix b{color:var(--blue)}
+  @media(max-width:720px){.insights{grid-template-columns:1fr}}
+
+  .end{background:linear-gradient(135deg,#1A3358,#234B80);border-radius:16px;padding:34px 20px;
+    text-align:center;color:#fff;margin-top:24px}
+  .end h2{font-size:clamp(24px,4vw,34px);margin:0 0 10px;line-height:1.4}
+  .end p{color:#D3DBE5;margin:0;font-size:13px}
+  footer{text-align:center;color:#8A7C68;font-size:12px;margin-top:22px;line-height:1.8}
+
+  @media(max-width:640px){
+    .bubble{font-size:12px;max-width:42%;padding:7px 10px}
+    .metric{transform:scale(.8);transform-origin:top right}
+    .quick{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr}
+    .chapter{font-size:15px;flex-direction:column;align-items:flex-start;gap:2px}
+  }
+  body.embed .integrate{display:none}
+  @media print{.hero{min-height:320px}.integrate{display:none}.panel{box-shadow:none;border:1px solid #ddd}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <span class="kicker">咨询漫画 · 四幕剧 · 写实版</span>
+
+<!-- ===== 嵌入说明栏（?embed=1 时隐藏） ===== -->
+<div class="integrate">
+  <div class="inner">
+    <h4>把这块内容加到你的网站</h4>
+    <p>这是已部署的精修版页面。把下面代码粘贴到目标网站即可；图片使用相对路径，随本文件夹一起上传。</p>
+    <code id="embedCode">&lt;iframe src="https://LYH-215.github.io/personal-site/reports/tianma-comic/index.html?embed=1" width="100%" height="1600" style="border:0;border-radius:12px;display:block;" title="天麻火腿鸡 · 用餐体验四幕剧（精修版）" loading="lazy"&gt;&lt;/iframe&gt;</code>
+    <button onclick="copyText('embedCode')">复制嵌入代码</button>
+    <button onclick="copyText('pageUrl')">复制页面网址</button>
+    <code id="pageUrl" style="display:none">https://LYH-215.github.io/personal-site/reports/tianma-comic/index.html</code>
+    <p class="tips">小提示：带 <b>?embed=1</b> 只显示内容、不显示本说明栏；建议先上传到 GitHub Pages 的 <b>reports/comic_v2/</b> 目录，再把上面的 https://LYH-215.github.io/personal-site 换成你的站点地址。</p>
+  </div>
+</div>
+
+<!-- ===== Hero ===== -->
+<header class="hero">
+  <div class="hero-bg" style="background-image:url('comic-cover.png')"></div>
+  <div class="hero-in">
+    <span class="kicker">咨询漫画 · 四幕剧 · 精修版 v2</span>
     <h1>天麻火腿鸡<br>用餐体验诊断四幕剧</h1>
-    <p>两个人 · 四张照片 · 一条先抑后扬的情绪曲线</p>
-    <div class="evidence">
-      <b>证据等级</b>　A 级：照片直接可见（长队、砂锅、蓝焰、餐后自拍）　│　B 级：行为推断（等待焦虑、出片条件）　│　C 级：设计假设（改进后状态）<br>
-      <b>口径说明</b>　所有评分为基于照片与行为的诊断推断，非实测；口味、价格、服务态度、实际等候分钟数未作事实陈述。
+    <p class="sub">两个人 · 七张照片 · 一条先抑后扬的情绪曲线</p>
+    <div class="meta">
+      <span>角色 <b>体验诊断</b></span>
+      <span>场景 <b>双人就餐</b></span>
+      <span>搭档 <b>程静文</b></span>
+      <span>框架 <b>NN/g 旅程地图</b></span>
+      <span>2026.12</span>
     </div>
-  </header>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="upgrade">
+    <h3><span class="badge">NEW</span> 本版更新：新增 3 张店内照片，体验流程证据升级</h3>
+    <ul>
+      <li><b>门头实拍</b>：修正门头为「红色立体字招牌 + 红色遮阳篷」（旧版误画为蓝色招牌）；确认门口<b>无任何候餐座椅</b>，等位痛点实锤。</li>
+      <li><b>菜单实拍</b>：补齐原报告「入座点单无照片证据」的空白——四大品类 × 四档规格共 <b>16 种组合</b>，叠加赠菜梯度，存在<b>点单决策负荷</b>。</li>
+      <li><b>文化海报实拍</b>：蓝色底「天麻鸡」海报融合传统美食文化与百事联名，是现成的<b>品牌叙事与出片资产</b>，旧版未纳入。</li>
+    </ul>
+  </div>
+
+  <div class="section-title"><h2>体验旅程总览</h2><span>五阶段 · 情绪曲线 · 证据等级</span></div>
+  <div class="flow">
+    <svg class="curve" viewBox="0 0 900 210" preserveAspectRatio="none" aria-label="情绪曲线">
+      <defs>
+        <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5FA8A0" stop-opacity=".28"/>
+          <stop offset="100%" stop-color="#5FA8A0" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <line x1="40" y1="105" x2="880" y2="105" stroke="#D9E2EC" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <text x="8" y="110" font-size="11" fill="#98A5B5">0</text>
+      <path d="M60,105 L250,175 L440,140 L630,35 L820,56 L820,105 L60,105 Z" fill="url(#fill)"/>
+      <polyline points="60,105 250,175 440,140 630,35 820,56" fill="none" stroke="#234B80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <g fill="#fff" stroke="#234B80" stroke-width="3">
+        <circle cx="60" cy="105" r="6"/><circle cx="250" cy="175" r="7" fill="#C85A45" stroke="#C85A45"/>
+        <circle cx="440" cy="140" r="6"/><circle cx="630" cy="35" r="8" fill="#2F8F6B" stroke="#2F8F6B"/>
+        <circle cx="820" cy="56" r="6"/>
+      </g>
+      <g font-size="13" font-weight="700" text-anchor="middle">
+        <text x="60" y="92" fill="#234B80">0</text>
+        <text x="250" y="198" fill="#C85A45">-3</text>
+        <text x="440" y="127" fill="#234B80">-1</text>
+        <text x="630" y="22" fill="#2F8F6B">+4</text>
+        <text x="820" y="43" fill="#234B80">+3</text>
+      </g>
+    </svg>
+    <div class="stages">
+      <div class="stage"><div class="n">STAGE 01</div><h4>到店取号</h4><div class="score mid">0</div><div class="ev new">门头实拍：无候餐座椅</div></div>
+      <div class="stage"><div class="n">STAGE 02</div><h4>候餐等位</h4><div class="score low">-3</div><div class="ev">谷底 · 透明度 1.0/5</div></div>
+      <div class="stage"><div class="n">STAGE 03</div><h4>入座点单</h4><div class="score mid">-1</div><div class="ev new">菜单实拍：16 种组合</div></div>
+      <div class="stage"><div class="n">STAGE 04</div><h4>上菜品尝</h4><div class="score high">+4</div><div class="ev">峰值 · 蓝焰开锅</div></div>
+      <div class="stage"><div class="n">STAGE 05</div><h4>餐后分享</h4><div class="score high">+3</div><div class="ev new">海报实拍：出片资产</div></div>
+    </div>
+  </div>
+
+  <div class="section-title"><h2>写实漫画 · 四幕剧</h2><span>8 幅精修分镜 · 完整保留证据等级与验证指标</span></div>
 
   <!-- 第一幕·起 -->
   <section class="panel">
     <div class="chapter">第一幕·起：到店取号，期待撞上 30 个号 <small>情绪 0 → -1</small></div>
     <div class="scene">
       <div class="frame">
-        <img src="realistic_panels/panel_01.webp" width="1536" height="1024" alt="情侣在店门口取号机前，男生拿着排队号条，女生探头看向店内">
+        <img src="panels/panel_01.webp" alt="情侣在红色招牌店门口取号，男生拿着排队号条，女生探头看向店内">
         <div class="stag">中景 | 到店取号</div>
         <div class="bubble b tl">听说这家很绝！</div>
         <div class="bubble b bl">前面…30 个号？</div>
         <div class="metric"><b>5.0 / 5.0</b>到店期待值<span>（诊断推断）</span></div>
       </div>
     </div>
-    <p class="narr">开场很好：有期待、有目标。但号条只给“号数”、不给“预计时长”，顾客拿到的是数字，失去的是<b>掌控感</b>——后面所有焦虑从这里开始。</p>
+    <p class="narr">开场很好：有期待、有目标。但号条只给“号数”、不给“预计时长”，顾客拿到的是数字，失去的是<b>掌控感</b>——后面所有焦虑从这里开始。新照片证实：红色招牌辨识度虽高，门口却没有一处候餐座椅。</p>
   </section>
 
   <!-- 第一幕·续 -->
@@ -84,14 +243,14 @@
     <div class="chapter">第一幕·续：等位谷底 -3，街边自拍是求救信号 <small>情绪 -3</small></div>
     <div class="scene">
       <div class="frame">
-        <img src="realistic_panels/panel_02.webp" width="1536" height="1024" alt="夜晚街边，两人坐在店门口台阶上等位，男生刷手机，女生抱膝">
+        <img src="panels/panel_02.webp" alt="夜晚街边，两人坐在店门口台阶上等位，男生刷手机，女生抱膝">
         <div class="stag">近景 | 街边等位</div>
         <div class="bubble b tl">还有 29…28…</div>
         <div class="bubble b bl">先拍张照吧。</div>
         <div class="metric"><b>-3</b>候餐情绪谷底<span>叫号透明度 1.0 / 5.0</span></div>
       </div>
       <div class="frame">
-        <img src="realistic_panels/panel_03.webp" width="1536" height="1024" alt="女生举起手机与男生自拍，背景红色汽车驶过">
+        <img src="panels/panel_03.webp" alt="女生举起手机与男生自拍，背景红色汽车驶过">
         <div class="stag">中景 | 等位自拍</div>
         <div class="bubble b tl">无聊到发光。</div>
         <div class="bubble b br">拍完继续等…</div>
@@ -105,7 +264,7 @@
     <div class="chapter">第二幕·深挖：服务蓝图「可见线」与三项结构缺口 <small>根因定位</small></div>
     <div class="scene">
       <div class="frame">
-        <img src="realistic_panels/panel_04.webp" width="1536" height="1024" alt="画面被发光虚线分为上下两半：上半顾客排队与空白叫号屏，下半后厨与传菜口">
+        <img src="panels/panel_04.webp" alt="画面被发光虚线分为上下两半：上半顾客排队与空白叫号屏，下半后厨与传菜口">
         <div class="stag blue">服务蓝图 | 前台 ↔ 后台</div>
         <div class="metric blue"><b>3 项</b>结构缺口<span>而非顾客耐心问题</span></div>
       </div>
@@ -118,7 +277,7 @@
     <div class="chapter">第三幕·转：砂锅上桌，峰值 +4 <small>产品优势已具备</small></div>
     <div class="scene">
       <div class="frame">
-        <img src="realistic_panels/panel_05.webp" width="1536" height="1024" alt="大理石桌面黑色砂锅蓝焰上桌，金黄鸡汤翻滚，背景两人惊喜">
+        <img src="panels/panel_05.webp" alt="大理石桌面黑色砂锅蓝焰上桌，金黄鸡汤翻滚，背景两人惊喜">
         <div class="stag">特写 | 蓝焰开锅</div>
         <div class="bubble b tl">哇——这锅会冒火！</div>
         <div class="bubble b bl">先拍为敬！</div>
@@ -140,19 +299,19 @@
     <div class="chapter">第三幕·高光：餐后自拍，口碑入口没接住 <small>Peak-End 断点</small></div>
     <div class="scene">
       <div class="frame">
-        <img src="realistic_panels/panel_06.webp" width="1536" height="1024" alt="服务员点火离开，男生举手机拍摄砂锅，女生比耶，蓝焰窜起">
+        <img src="panels/panel_06.webp" alt="服务员点火离开，男生举手机拍摄砂锅，女生比耶，蓝焰窜起">
         <div class="stag">近景 | 点火仪式</div>
         <div class="bubble b tl">拍到了！</div>
         <div class="bubble b br">这 10 秒值了。</div>
       </div>
       <div class="frame">
-        <img src="realistic_panels/panel_07.webp" width="1536" height="1024" alt="火锅店门口木格栅前两人举手机自拍，前景是吃完的砂锅碗盘">
+        <img src="panels/panel_07.webp" alt="木格栅前两人举手机自拍，背景是蓝色天麻鸡文化海报，前景是吃完的砂锅碗盘">
         <div class="stag">中景 | 餐后自拍</div>
         <div class="bubble b bl">这张能发朋友圈！</div>
         <div class="metric"><b>0 / 5.0</b>传播承接现状<span>目标 4.0 / 5.0</span></div>
       </div>
     </div>
-    <p class="narr">木格栅、蓝底招牌与自然光已构成“可出片”背景。顾客已经在帮门店记录，但现场没有打卡角、话题提示或晒图激励。<b>峰值已高，结尾没被接住。</b></p>
+    <p class="narr">木格栅、红色遮阳篷与文化海报已构成“可出片”背景。顾客已经在帮门店记录，但现场没有打卡角、话题提示或晒图激励。<b>峰值已高，结尾没被接住。</b></p>
   </section>
 
   <!-- 第四幕·结 -->
@@ -160,7 +319,7 @@
     <div class="chapter">第四幕·结：先让等待可预期，再让峰值被记住 <small>行动与验证</small></div>
     <div class="scene">
       <div class="frame">
-        <img src="realistic_panels/panel_08.webp" width="1536" height="1024" alt="明亮店铺门口叫号显示屏、号条标注桌数与分钟，角落打卡角与绿植，两人轻松坐下等候">
+        <img src="panels/panel_08.webp" alt="明亮店铺门口叫号显示屏、号条标注桌数与分钟，角落打卡角与绿植，两人轻松坐下等候">
         <div class="stag blue">改进后理想状态</div>
         <div class="metric blue"><b>0 装修</b>五项均可轻物料试运行<span>不虚构回本天数</span></div>
       </div>
@@ -179,11 +338,49 @@
     <p class="narr">这一版<b>不编造“17 天回本”</b>：没有真实客流与毛利数据，就不做假测算。先用三项指标验证，再谈投入产出。</p>
   </section>
 
+  <div class="section-title"><h2>由新照片带来的两项补充洞察</h2><span>证据升级 · 可直接纳入行动清单</span></div>
+  <div class="insights">
+    <div class="ins">
+      <span class="tag">B 级 · 行为推断</span>
+      <h4>菜单决策负荷：16 种组合 + 赠菜梯度</h4>
+      <div class="lvl">A 级证据：菜单实拍 · 四品类 × 四档规格</div>
+      <p>菜单含天麻火腿鸡 / 板栗鸡 / 竹荪鸡 / 排骨鸡四大品类，各分小、中、大、超大锅（58–288 元），并叠加「送一素 / 送两素 / 送三荤六素」等赠菜阶梯，另收调料 2 元/人。信息密度高，等待后入座的顾客容易陷入选择犹豫，拉长点单环节。</p>
+      <div class="fix"><b>低成本改法：</b>做一张「招牌推荐卡」，直接给出 2–3 个高频组合（如小锅 58 元含赠菜），把 16 选 1 压缩成 3 选 1，缩短入座到上菜的心理距离。</div>
+    </div>
+    <div class="ins">
+      <span class="tag">A 级 · 照片可见</span>
+      <h4>文化海报：被低估的品牌叙事与出片资产</h4>
+      <div class="lvl">A 级证据：店内蓝色「天麻鸡」文化海报实拍</div>
+      <p>海报以蓝色为底，含「传统美食 经典味道」、四枚风味标签、「中华传统美食文化」与百事联名，并配公鸡、天麻、砂锅插画。它既是原料与功效的科普载体，也是天然的拍照背景——旧版诊断只注意到木格栅，忽略了这张现成的叙事资产。</p>
+      <div class="fix"><b>低成本改法：</b>把海报纳入打卡角主背景，加一句「先喝汤，再吃肉」的拍照提示牌；顾客晒图时自然带走品牌故事，把餐后高位延长为可传播的口碑。</div>
+    </div>
+  </div>
+
   <div class="end">
     <h2>先让等待可预期<br>再让峰值被记住</h2>
-    <p>天麻火腿鸡 · 用户体验旅程诊断 · 2026.12 · 基于 NN/g 旅程地图与现场照片</p>
+    <p>天麻火腿鸡 · 用户体验旅程诊断 · 2026.12 · 基于 NN/g 旅程地图与七张现场照片</p>
   </div>
-  <footer>画面为写实漫画化演绎，人物为虚构形象 · 评分均为诊断推断而非实测 · 仅供内部交流</footer>
+  <footer>
+    证据等级：A 级照片直接可见 │ B 级行为推断 │ C 级设计假设<br>
+    画面为写实漫画化演绎，人物为虚构形象 · 评分均为诊断推断而非实测 · 口味、价格、服务态度与实际等候分钟数未作事实陈述 · 仅供内部交流
+  </footer>
 </div>
+
+<script>
+  // ?embed=1 时隐藏说明栏
+  if(new URLSearchParams(location.search).get('embed')==='1'){
+    document.body.classList.add('embed');
+  }
+  function copyText(id){
+    var el=document.getElementById(id);
+    var t=el.innerText||el.textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){alert('已复制');});
+    }else{
+      var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);
+      ta.select();document.execCommand('copy');document.body.removeChild(ta);alert('已复制');
+    }
+  }
+</script>
 </body>
 </html>
