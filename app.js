@@ -181,8 +181,24 @@
         <span class="project-link">查看详情 ${icon("arrow-right")}</span>
       </a>`,
 
+    comicShowcase: (it, path) => `
+      <div class="comic-showcase reveal" style="margin-top:26px">
+        <div class="section-head">
+          <span class="eyebrow">写实漫画版</span>
+          <h3 class="section-title comic-showcase-title" data-key="${path}.comic.title"></h3>
+          <p class="section-desc" data-key="${path}.comic.desc"></p>
+        </div>
+        <a class="comic-cover-link" data-key-href="${path}.comic.url" href="#" target="_blank" rel="noopener">
+          <img class="comic-cover" src="${it.comic.cover}" alt="写实漫画版封面">
+        </a>
+        <div class="hero-actions" style="margin-top:18px">
+          <a class="btn btn-primary" data-key-href="${path}.comic.url" href="#" target="_blank" rel="noopener">查看完整漫画${icon("arrow-right")}</a>
+          <a class="btn btn-ghost" data-key-href="${path}.comic.pdf" href="#" target="_blank" rel="noopener">下载 PDF${icon("arrow-right")}</a>
+        </div>
+      </div>`,
+
     teamProject: (it, path) => `
-      <article class="card team-card">
+      <article class="card team-card ${it.comic ? "team-card-wide" : ""}">
         <div class="team-card-head">
           <span class="feature-icon">${icon("users")}</span>
           <span class="tag tag-accent" data-key="${path}.achievement"></span>
@@ -194,8 +210,15 @@
           <span>${icon("users")}<em data-key="${path}.team"></em></span>
         </div>
         <p class="muted" data-key="${path}.desc"></p>
+        ${it.highlights ? `<ul class="dot-list team-highlights" data-list="${path}.highlights" data-item="chipList"></ul>` : ""}
         <div class="chip-wrap">${(it.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-        ${it.url ? `<a class="team-link" data-key-href="${path}.url" href="#" target="_blank" rel="noopener">查看详情 ${icon("arrow-right")}</a>` : ""}
+        ${it.url ? `
+        <div class="hero-actions team-actions">
+          <a class="btn ${it.primary ? "btn-primary" : "btn-ghost"}" data-key-href="${path}.url" href="#" target="_blank" rel="noopener">${it.urlText || "查看详情"}${icon("arrow-right")}</a>
+          ${(it.extraLinks || []).map((l, j) => `
+            <a class="btn btn-ghost" data-key-href="${path}.extraLinks.${j}.url" href="#" target="_blank" rel="noopener"><span data-key="${path}.extraLinks.${j}.title"></span></a>`).join("")}
+        </div>` : ""}
+        ${it.comic ? templates.comicShowcase(it, path) : ""}
       </article>`,
 
     progressItem: (it, path) => `
@@ -528,7 +551,7 @@
     }
     loadOverrides();
     renderLists();
-    renderLists(); // 再渲染模板内嵌套的 data-list（如三部分的核心看点）
+    renderLists(); // 再渲染模板内嵌套的 data-list（如各作品/项目的核心看点）
     bindAll();
     document.querySelectorAll("[data-bar]").forEach((bar) => {
       bar.style.width = `${Number(get(bar.getAttribute("data-bar"))) || 0}%`;

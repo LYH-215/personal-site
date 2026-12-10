@@ -97,7 +97,7 @@ h1, h2, h3, h4 {
 .section-title { font-size: clamp(22px, 2.8vw, 30px); margin-bottom: 12px; }
 .section-desc { color: var(--text-soft); font-size: 15.5px; }
 
-/* 我的网站：三大部分编号标题 */
+/* 我的网站：两大部分编号标题 */
 .work-head { display: flex; align-items: flex-start; gap: 24px; margin-bottom: 38px; }
 .work-no {
   font-size: clamp(40px, 6vw, 68px);
@@ -313,7 +313,7 @@ h1, h2, h3, h4 {
 .preview-fallback .icon { color: var(--brand); }
 .preview-fallback h4 { font-size: 17px; margin: 14px 0 8px; }
 
-/* ---------------- 写实漫画版展示（第三部分） ---------------- */
+/* ---------------- 写实漫画版展示（团队项目 / 体验诊断） ---------------- */
 .comic-showcase {
   padding: 26px 28px 28px;
   border: 1px solid var(--border);
@@ -346,6 +346,9 @@ h1, h2, h3, h4 {
   .comic-showcase { padding: 20px 18px 22px; }
   .comic-cover { max-height: 300px; }
 }
+.team-card.team-card-wide { grid-column: 1 / -1; }
+.team-highlights { margin: 2px 0 18px; }
+.team-actions { margin-top: 6px; margin-bottom: 6px; }
 
 /* ---------------- 功能 / 链接 / 项目 ---------------- */
 .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }

@@ -6,8 +6,10 @@
 
 | 页面 | 内容 |
 | --- | --- |
-| `index.html` | **第一部分：姓名与基本信息** —— 姓名、院校、专业、城市、电话、邮箱、网址等明细；下方依次为个人简介、教育背景、能力结构、成长经历、荣誉奖项、联系方式 |
-| `website.html` | **第二部分：我的网站作品** —— 分为三大部分：01 四六级单词记忆网站（含实时预览）、02 置换购房客户测评报告、03 天麻火腿鸡体验诊断报告（在线阅读报告 / 在线翻阅 PPT） |
+| `index.html` | **第一部分：姓名与基本信息** —— 姓名、院校、专业、城市、电话、邮箱、网址等明细；下方依次为个人简介、教育背景、能力结构、成长经历、荣誉奖项、**团队项目**、联系方式 |
+| `website.html` | **第二部分：我的网站作品** —— 分为两大部分：01 四六级单词记忆网站（含实时预览）、02 置换购房客户测评报告 |
+
+天麻火腿鸡体验诊断已整体迁移到 `index.html` 的「团队项目」版块（`content.js` 的 `teamProjects.list`），包含诊断报告、汇报 PPT 与写实漫画版。
 
 顶部导航可在「基本信息 / 我的网站」两个部分之间切换。
 
@@ -34,7 +36,8 @@ style.css    样式文件（正式简约风格）
 | 主修课程标签 | `courses` |
 | 成长时间线 | `timeline` |
 | 荣誉奖项 | `awards` |
-| **第二部分：三大部分的名称、简介、核心看点、链接** | `myWorks` |
+| **第二部分：两大部分的名称、简介、核心看点、链接** | `myWorks` |
+| 团队项目（含天麻火腿鸡诊断 / PPT / 漫画） | `teamProjects` |
 | 第一部分（四六级网站）的详细技术内容 | `myWebsite` |
 | 邮箱 / 微信 / QQ / GitHub | `contact` |
 | 页脚文字 | `footer` |
@@ -47,10 +50,10 @@ style.css    样式文件（正式简约风格）
 
 ## 关于第二部分（`website.html`）
 
-- 三个作品统一写在 `content.js` 的 `myWorks.list`，可自由增删、调整顺序。
+- 两个作品统一写在 `content.js` 的 `myWorks.list`，可自由增删、调整顺序。
 - 01 四六级网站的预览地址同时取 `myWebsite.url`；若目标站禁止被嵌入，会自动显示「在新窗口打开」的兜底提示。
-- 03 体验诊断报告已改为在线查看：`reports/tianma-report.html` 是网页版报告，`reports/tianma-slides.html` 是 15 页 PPT 图片流；不再提供文件下载，照片人脸已做马赛克处理。
-- 03 的写实漫画版在 `reports/tianma-comic/`：完整页面为 `index.html`，长图 `comic-long.png`，PDF `comic.pdf`，8 张分镜在 `realistic_panels/`；展示入口由 `content.js` 的 `myWorks.list[2].comic` 控制，封面图为 `comic-cover.png`。
+- 天麻火腿鸡体验诊断已移至 `index.html`「团队项目」版块：报告 `reports/tianma-report.html`、PPT `reports/tianma-slides.html`、写实漫画 `reports/tianma-comic/index.html`，均在 `content.js` 的 `teamProjects.list[1]` 中配置；不再提供文件下载，照片人脸已做马赛克处理。
+- 写实漫画版在 `reports/tianma-comic/`：完整页面为 `index.html`，长图 `comic-long.png`，PDF `comic.pdf`，8 张分镜在 `realistic_panels/`；展示入口由 `teamProjects.list[1].comic` 控制，封面图为 `comic-cover.png`。
 - 漫画页图片使用 WebP（`realistic_panels/panel_0X.webp`，8 张合计约 1.5 MB，原 PNG 仅作备份、页面不引用）；以后替换分镜时请同步生成对应 WebP。
 - 关闭预览：把 `myWebsite.showPreview` 改为 `false`。
 - 个人照片：放进 `assets/img/`，在 `profile.avatar` 里写路径即可。
